@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>동아리 소개 | PLUM</title>
+  <meta name="description" content="서울과학기술대학교 게임개발동아리 PLUM">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="intro">
+  <div id="site-header"></div>
+  <main class="subpage">
+    <div class="wrap">
+      <p class="tag">ABOUT</p><h1 class="ptitle">동아리 소개</h1>
+      <div class="tabs" id="tabs">
+        <a href="#greeting">인사말</a><a href="#vision">비전 및 가치</a><a href="#activities">활동 소개</a><a href="#status">현황</a><a href="#history">연혁</a>
+      </div>
+
+      <section class="block" id="greeting">
+        <p class="tag">GREETINGS</p>
+        <h2>안녕하세요, PLUM 회장 김플럼입니다.</h2>
+        <div class="prose">
+          <p>PLUM은 서울과학기술대학교 컴퓨터공학과 학생들이 모여 게임을 기획하고 개발하는 동아리입니다. “내가 만든 게임을 누군가 즐겨주었으면 좋겠다”는 단순한 바람에서 시작했습니다.</p>
+          <p>혼자서는 끝내기 어려운 프로젝트도, 서로 다른 역할의 사람들이 모이면 완성할 수 있습니다. 기획자는 이야기를, 프로그래머는 구조를, 아티스트와 사운드 디자이너는 분위기를 만들며 하나의 게임을 함께 완성합니다.</p>
+          <p>새로운 시도에 열린 사람, 도전을 즐기는 사람, 함께 성장하고 싶은 사람 모두를 환영합니다.</p>
+          <p class="sign">PLUM 회장 김플럼</p>
+        </div>
+      </section>
+
+      <section class="block" id="vision">
+        <p class="tag">VISION &amp; VALUES</p>
+        <h2>비전 및 가치</h2>
+        <div class="grid cols3">
+          <article class="card reveal"><span class="ico">01</span><h3>함께 만든다</h3><p>역할의 경계를 넘어 협업하며 하나의 게임을 완성합니다.</p></article>
+          <article class="card reveal"><span class="ico">02</span><h3>끝까지 완성한다</h3><p>작더라도 반드시 플레이 가능한 결과물을 공개합니다.</p></article>
+          <article class="card reveal"><span class="ico">03</span><h3>나누며 성장한다</h3><p>스터디와 세미나로 지식을 나누고 서로의 성장을 돕습니다.</p></article>
+        </div>
+      </section>
+
+      <section class="block" id="activities">
+        <p class="tag">ACTIVITIES</p>
+        <h2>활동 소개</h2>
+        <div class="grid cols4">
+          <article class="card reveal"><span class="ico">01</span><h3>팀 프로젝트</h3><p>학기마다 기획·개발·아트로 팀을 꾸려 하나의 게임을 완성합니다.</p></article>
+          <article class="card reveal"><span class="ico">02</span><h3>스터디 &amp; 세미나</h3><p>엔진, 그래픽스, 레벨 디자인 등 분야별 스터디와 정기 세미나.</p></article>
+          <article class="card reveal"><span class="ico">03</span><h3>게임잼</h3><p>48시간 안에 게임을 만드는 교내 게임잼을 연 2회 개최합니다.</p></article>
+          <article class="card reveal"><span class="ico">04</span><h3>전시 &amp; 출품</h3><p>교내 전시회와 인디 게임 행사에 도전합니다.</p></article>
+        </div>
+      </section>
+
+      <section class="block" id="status">
+        <p class="tag">STATUS</p>
+        <h2>현황 · 임원진</h2>
+        <div class="grid cols4" id="memberGrid"></div>
+      </section>
+
+      <section class="block" id="history">
+        <p class="tag">HISTORY</p>
+        <h2>연혁</h2>
+        <ul class="timeline" id="timeline"></ul>
+      </section>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="data.js"></script>
+  <script src="common.js"></script>
+  <script>
+    $('#memberGrid').innerHTML = PLUM.members.map(m => `
+      <article class="card member reveal"><div class="avatar" style="background:${m.c}33;color:${m.c}">${m.n[0]}</div>
+      <h3>${m.n}</h3><div class="role">${m.r}</div><p>${m.d}</p></article>`).join('');
+    $('#timeline').innerHTML = PLUM.timeline.map(t => `<li class="reveal"><b>${t.y}</b><span>${t.t}</span></li>`).join('');
+    initReveal();
+  </script>
+</body>
+</html>

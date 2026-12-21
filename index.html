@@ -4,150 +4,99 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PLUM | 서울과학기술대학교 게임개발동아리</title>
-  <meta name="description" content="서울과학기술대학교 게임개발동아리 PLUM. 기획, 프로그래밍, 아트, 사운드가 함께 게임을 만듭니다.">
+  <meta name="description" content="서울과학기술대학교 게임개발동아리 PLUM">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <header class="nav" id="nav">
-    <a href="#home" class="logo"><span class="logo-mark">P</span>PLUM</a>
-    <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span></button>
-    <nav id="menu">
-      <a href="#about">소개</a>
-      <a href="#activities">활동</a>
-      <a href="#projects">게임 아카이빙</a>
-      <a href="#members">멤버</a>
-      <a href="#news">공지</a>
-      <a href="#recruit" class="cta">지원하기</a>
-    </nav>
-  </header>
-
+<body data-page="home">
+  <div id="site-header"></div>
   <main>
     <section class="hero" id="home">
       <canvas id="bg" aria-hidden="true"></canvas>
       <div class="hero-inner">
         <p class="eyebrow">SEOULTECH GAME DEVELOPMENT CLUB</p>
-        <h1>우리는 <em id="rot">게임</em>으로<br>이야기합니다</h1>
-        <p class="lead">서울과학기술대학교 게임개발동아리 PLUM.<br>기획 · 프로그래밍 · 아트 · 사운드가 한 팀이 되어 직접 만들고, 공개하고, 성장합니다.</p>
+        <h1>PLUM</h1>
+        <p class="sub">서울과학기술대학교 게임개발동아리</p>
+        <p class="lead"><em id="rot">게임 공유</em>, 그리고 함께 만드는 즐거움.<br>기획 · 프로그래밍 · 아트 · 사운드가 한 팀이 되어 게임을 만듭니다.</p>
         <div class="hero-btns">
-          <a href="#projects" class="btn primary">프로젝트 보기</a>
-          <a href="#recruit" class="btn ghost">신입 부원 모집</a>
+          <a href="archive.html" class="btn primary">게임 아카이빙</a>
+          <a href="#cta" class="btn ghost">JOIN US</a>
         </div>
       </div>
-      <a href="#about" class="scroll" aria-label="아래로">SCROLL</a>
+      <a href="#wish" class="scroll" aria-label="아래로">SCROLL</a>
     </section>
 
-    <section class="stats">
-      <div class="stat"><b data-count="12">0</b><span>개발한 게임</span></div>
-      <div class="stat"><b data-count="48">0</b><span>활동 부원</span></div>
-      <div class="stat"><b data-count="7">0</b><span>공모전 수상</span></div>
-      <div class="stat"><b data-count="9">0</b><span>활동 연차</span></div>
+    <section class="section" id="wish">
+      <div class="wrap center">
+        <p class="tag">WHAT DO YOU WANT?</p>
+        <h2>무엇이 하고싶나요?</h2>
+      </div>
+      <div class="marquee"><div class="track" id="track"></div></div>
+      <div class="wrap center intro-line">
+        <h3>개발, 협업, 네트워킹</h3>
+        <p class="muted">창작의 모든 과정을 PLUM에서 경험하세요</p>
+      </div>
     </section>
 
-    <section class="section" id="about">
+    <section class="section alt" id="status">
+      <div class="wrap">
+        <p class="tag">CURRENT STATUS</p>
+        <h2>PLUM의 현재</h2>
+        <div class="grid cols3 status">
+          <div class="card"><b data-count="2018">0</b><p>우리들의 여정이<br>시작된 해</p></div>
+          <div class="card"><b data-count="48">0</b><p>지금 이 순간<br>함께하는 사람들</p></div>
+          <div class="card"><b data-count="8">0</b><p>현재 진행 중인<br>프로젝트들</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="board">
       <div class="wrap two">
         <div>
-          <p class="tag">ABOUT</p>
-          <h2>함께 만들고,<br>함께 자라는 동아리</h2>
+          <p class="tag">SCHEDULE</p>
+          <h2>다가오는 일정</h2>
+          <ul class="sched" id="schedList"></ul>
         </div>
-        <div class="about-text">
-          <p>PLUM은 서울과학기술대학교 학생들이 모여 게임을 기획하고 개발하는 중앙 동아리입니다. 전공과 학번에 상관없이 “게임을 만들고 싶다”는 마음 하나로 모입니다.</p>
-          <p>학기마다 팀 프로젝트를 진행하고, 스터디와 세미나로 서로의 기술을 나누며, 완성한 게임은 교내 전시회와 외부 행사에서 선보입니다.</p>
-          <ul class="chips"><li>Unity</li><li>Unreal</li><li>Godot</li><li>C# / C++</li><li>Pixel Art</li><li>Sound Design</li></ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="benefits">
-      <div class="wrap">
-        <p class="tag">WHY PLUM</p>
-        <h2>PLUM에서 얻는 것</h2>
-        <div class="grid cols5">
-          <article class="card"><h3>협업 경험</h3><p>기획·개발·아트가 한 팀으로 일하는 경험.</p></article>
-          <article class="card"><h3>네트워킹</h3><p>학과를 넘어 만나는 선후배와 동료.</p></article>
-          <article class="card"><h3>동기 부여</h3><p>함께하면 끝까지 만들어 낼 수 있어요.</p></article>
-          <article class="card"><h3>팀원 모집</h3><p>내 아이디어에 맞는 팀원을 찾아보세요.</p></article>
-          <article class="card"><h3>게임 공유</h3><p>완성한 게임을 공개하고 피드백을 받습니다.</p></article>
+        <div>
+          <p class="tag">NOTICE</p>
+          <h2>공지사항</h2>
+          <ul class="news" id="newsList"></ul>
+          <p class="right"><a href="newsletter.html" class="link">전체 보기 →</a></p>
         </div>
       </div>
     </section>
 
-    <section class="section alt" id="activities">
-      <div class="wrap">
-        <p class="tag">ACTIVITIES</p>
-        <h2>PLUM의 활동</h2>
-        <div class="grid cols4">
-          <article class="card"><span class="ico">01</span><h3>팀 프로젝트</h3><p>학기마다 기획·개발·아트로 팀을 꾸려 하나의 게임을 완성합니다.</p></article>
-          <article class="card"><span class="ico">02</span><h3>스터디 & 세미나</h3><p>엔진, 그래픽스, 레벨 디자인 등 분야별 스터디와 정기 세미나를 운영합니다.</p></article>
-          <article class="card"><span class="ico">03</span><h3>게임잼</h3><p>48시간 안에 게임을 만드는 교내 게임잼을 연 2회 개최합니다.</p></article>
-          <article class="card"><span class="ico">04</span><h3>전시 & 출품</h3><p>학내 전시회와 지스타, 인디 게임 행사에 도전합니다.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="projects">
+    <section class="section alt" id="latest">
       <div class="wrap">
         <p class="tag">GAME ARCHIVE</p>
-        <h2>게임 아카이빙</h2>
-        <p class="muted">PLUM 부원들이 만든 게임을 한곳에 모았습니다.</p>
-        <div class="filters" id="filters">
-          <button class="on" data-f="all">전체</button>
-          <button data-f="pc">PC</button>
-          <button data-f="mobile">Mobile</button>
-          <button data-f="jam">Game Jam</button>
-        </div>
-        <div class="grid cols3" id="projectGrid"></div>
+        <h2>최근 게임</h2>
+        <div class="grid cols3" id="latestGrid"></div>
+        <p class="center"><a href="archive.html" class="btn ghost">게임 아카이빙 더 보기</a></p>
       </div>
     </section>
 
-    <section class="section alt" id="members">
+    <section class="recruit" id="cta">
       <div class="wrap">
-        <p class="tag">MEMBERS</p>
-        <h2>임원진</h2>
-        <div class="grid cols4" id="memberGrid"></div>
-      </div>
-    </section>
-
-    <section class="section" id="news">
-      <div class="wrap two">
-        <div>
-          <p class="tag">NEWS</p>
-          <h2>공지사항</h2>
-          <p class="muted">PLUM의 새로운 소식을 확인하세요.</p>
-        </div>
-        <ul class="news" id="newsList"></ul>
-      </div>
-    </section>
-
-    <section class="recruit" id="recruit">
-      <div class="wrap">
-        <p class="tag light">RECRUIT</p>
-        <h2>2027 상반기 신입 부원 모집</h2>
-        <p class="lead">프로그래머, 기획자, 아티스트, 사운드 디자이너 모두 환영합니다. 경험이 없어도 괜찮아요.</p>
+        <p class="tag light">JOIN US</p>
+        <h2>PLUM의 여정을<br>함께해 주세요</h2>
         <dl class="info">
-          <div><dt>모집 기간</dt><dd>2027.02.23 – 03.13</dd></div>
           <div><dt>모집 분야</dt><dd>기획 / 프로그래밍 / 아트 / 사운드</dd></div>
+          <div><dt>모집 기간</dt><dd>2027.02.23 – 03.13</dd></div>
           <div><dt>문의</dt><dd>plum.seoultech@example.com</dd></div>
         </dl>
         <div class="hero-btns" style="justify-content:center">
-          <a href="#" class="btn light" onclick="alert('지원 폼 링크는 추후 연결됩니다.');return false;">동아리 가입하기</a>
-          <a href="#" class="btn ghost" onclick="alert('운영진 지원 링크는 추후 연결됩니다.');return false;">운영진 지원하기</a>
-          <a href="#" class="btn ghost" onclick="alert('후원 안내는 추후 연결됩니다.');return false;">후원하기</a>
+          <a href="#" class="btn light" data-ph="동아리 가입 폼">동아리 가입하기</a>
+          <a href="#" class="btn ghost" data-ph="운영진 지원 폼">운영진 지원하기</a>
+          <a href="#" class="btn ghost" data-ph="후원 안내">PLUM 후원하기</a>
         </div>
       </div>
     </section>
   </main>
-
-  <footer class="footer">
-    <div class="wrap foot">
-      <div><a href="#home" class="logo"><span class="logo-mark">P</span>PLUM</a><p>서울과학기술대학교 게임개발동아리</p></div>
-      <div class="links"><a href="#">Instagram</a><a href="#">GitHub</a><a href="#">Discord</a></div>
-      <small>© 2026 PLUM. 본 사이트의 내용은 임시(더미) 데이터입니다.</small>
-    </div>
-  </footer>
-  <script src="script.js"></script>
-</body>
+  <div id="site-footer"></div>
+  <script src="data.js"></script>
+  <script src="common.js"></script>
+  <script src="script.js"></script></body>
 </html>
