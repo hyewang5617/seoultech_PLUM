@@ -83,3 +83,8 @@ resize(); addEventListener('resize', resize);
     ctx.fillStyle = `hsla(${d.h},80%,65%,${d.a})`; ctx.fillRect(d.x|0, d.y|0, d.s, d.s); }
   requestAnimationFrame(loop);
 })();
+
+// ===== 히어로 단어 회전 =====
+const words = ['게임','기획','코드','아트','사운드','도전'], rot = $('#rot');
+let wi = 0;
+setInterval(() => { rot.classList.add('out'); setTimeout(() => { wi = (wi + 1) % words.length; rot.textContent = words[wi]; rot.classList.remove('out'); }, 300); }, 2200);
