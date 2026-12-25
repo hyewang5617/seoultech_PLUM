@@ -86,7 +86,7 @@ export const shortIntro =
 export const rotatingWords = ["게임 공유", "협업 경험", "네트워킹", "팀원 모집", "동기 부여"];
 
 // 홈 "PLUM 활동" 위 알약 라벨에서 교차 페이드되는 단어
-export const pillWords = ["게임 공유", "협업 경험", "네트워킹", "동기 부여", "팀원 모집"];
+export const pillWords = ["알고리즘 스터디", "게임 토론회", "PLUMJAM", "플럼콘", "선배 특강"];
 
 export const historyIntro = [
   "PLUM은 2002년 게임 제작 동아리로 출발했습니다. 초기에는 프로그래밍 학습과 경시대회 참가, 프로그램 개발을 함께했고, 이후 Unity·Unreal·게임메이커를 활용한 게임 제작과 팀 프로젝트의 기록을 쌓아왔습니다. 선배들의 경험과 동료들의 배움을 나누며, 직접 기획하고 구현한 결과물을 함께 선보이는 문화를 이어가고 있습니다.",
