@@ -334,11 +334,20 @@ main {
   width: 84%;
   aspect-ratio: 1;
   margin-top: -1%;
-  filter: var(--logo-pixel-filter);
 }
-.cube img {
+.cube a {
   position: absolute;
+  background: #fff;
   animation: cube-float 3s ease-in-out infinite alternate;
+}
+:root[data-theme="light"] .cube a {
+  background: #000;
+}
+.cube a:hover,
+.cube a:focus-visible,
+:root[data-theme="light"] .cube a:hover,
+:root[data-theme="light"] .cube a:focus-visible {
+  background: #660529;
 }
 .hero-art::before {
   content: "";

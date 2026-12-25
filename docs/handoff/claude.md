@@ -22,3 +22,8 @@
 - 만든 파일: `public/cube-{top,left,right,center}.png`
 - 바꾼 파일: `src/App.tsx`, `src/index.css`
 - 상대에게 요청: public/은 Codex 소유 경로라 알림. 조각 PNG를 최적화하면 파일명과 비율을 유지해 주세요.
+
+## 2026-12-25 큐브 조각 호버·이동
+- 한 일: 조각에 마우스를 올리면 #660529, 클릭하면 활동 범주로 이동(위 Play, 왼쪽 Learn, 중간 Unite, 오른쪽 Make). 누끼 외곽선을 CSS clip-path로 옮겨 클릭 영역을 조각 모양에 맞춤.
+- 바꾼 파일: `src/App.tsx`, `src/index.css`
+- 직전 항목의 `public/cube-*.png`는 더 쓰지 않아 삭제(최적화 요청 취소).
