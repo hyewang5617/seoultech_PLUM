@@ -106,3 +106,7 @@
 ## 2026-12-25 히어로 작은 글자 삭제
 - 한 일: "FIG 01 / PLUM CUBE", "P / L / U / M", "SINCE 2002 / SEOUL, KR"와 관련 CSS 삭제. "SCROLL TO EXPLORE"는 유지. (브랜치 `claude/hero-labels`)
 - 바꾼 파일: `src/App.tsx`, `src/index.css`
+
+## 2026-12-25 글자·요소 사이 간격 확대
+- 한 일: 히어로, 섹션 제목, 일정 줄, 카드, 연혁 요약의 위아래 간격을 10px씩 늘림. 제목·카드 스타일을 함께 쓰는 다른 페이지에도 적용됨.
+- 바꾼 파일: `src/index.css`
