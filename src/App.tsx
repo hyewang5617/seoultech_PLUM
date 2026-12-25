@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import { activities, channels, clubIntro, eventLabel, games, history, showcases } from "./content";
+import { activities, channels, eventLabel, games, history, historyIntro, shortIntro, showcases } from "./content";
 import type { Game, MediaAsset } from "./content";
 
 type Theme = "dark" | "light";
@@ -237,7 +237,7 @@ function Hero() {
             PLUM<span>.</span>
           </h1>
           <p className="hero-subtitle">서울과학기술대학교 게임개발동아리</p>
-          <p className="hero-description">직접 만든 게임과 함께 배우고 만드는 과정을 소개합니다.</p>
+          <p className="hero-description">{shortIntro}</p>
           <div className="hero-actions">
             <Button href="#/archive" icon="arrow">
               만든 게임 보기
@@ -291,11 +291,13 @@ function PageHero({
   title,
   description,
   quiet = false,
+  children,
 }: {
   label: string;
   title: string;
   description: string;
   quiet?: boolean;
+  children?: ReactNode;
 }) {
   return (
     <div className={`page-hero${quiet ? " page-hero-quiet" : ""}`}>
@@ -307,6 +309,7 @@ function PageHero({
             <span>.</span>
           </h1>
           <p>{description}</p>
+          {children}
         </div>
         <div className="page-watermark" aria-hidden="true">
           <Logo pixel />
@@ -733,6 +736,7 @@ function About({ current }: { current?: string }) {
                       {item.period && <Badge>{item.period}</Badge>}
                       <h3>{item.title}</h3>
                       <p>{item.body}</p>
+                      {item.record && <p>{item.record}</p>}
                     </article>
                   ))}
                 </div>
@@ -748,7 +752,9 @@ function About({ current }: { current?: string }) {
 function HistoryPage() {
   return (
     <>
-      <PageHero quiet label="03 / SINCE 2002" title="PLUM의 역사" description={clubIntro} />
+      <PageHero quiet label="03 / SINCE 2002" title="PLUM의 역사" description={historyIntro[0]}>
+        <p style={{ marginTop: 12 }}>{historyIntro[1]}</p>
+      </PageHero>
       <div className="shell history-layout">
         <ol className="timeline" aria-label="오래된 기록부터 보는 PLUM 연혁">
           {history.map((entry) => (
@@ -1109,6 +1115,8 @@ export default function App() {
       (page === "history" && history.some((entry) => entry.id === detail))
     )
       jumpToSection(detail);
+    // 2026년 플럼콘은 2026 연혁 항목에 합쳤으므로 옛 링크를 그쪽으로 보냅니다.
+    if (page === "history" && detail === "2026-plumcon") jumpToSection("2026-plumjam");
   }, [page, route, detail]);
   return (
     <>
