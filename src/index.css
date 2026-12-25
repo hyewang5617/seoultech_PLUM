@@ -1861,3 +1861,68 @@ main {
   }
 }
 
+/* 홈의 1년 활동 줄 */
+.home-intro {
+  max-width: 720px;
+  margin-bottom: 40px;
+  color: var(--muted);
+  line-height: 1.8;
+  word-break: keep-all;
+}
+.year-line {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  margin: 0 0 48px;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+.year-line li {
+  display: grid;
+  grid-template-rows: auto 30px auto;
+  justify-items: center;
+  align-items: center;
+  gap: 10px;
+  /* 가로줄은 점이 있는 가운데 행을 지나갑니다. */
+  background: linear-gradient(var(--accent-line), var(--accent-line)) center / 100% 1px no-repeat;
+}
+.year-line li::after {
+  content: "";
+  grid-row: 2;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-text);
+}
+.year-line span {
+  grid-row: 1;
+  color: var(--accent-text);
+  font-weight: 700;
+}
+.year-line strong {
+  grid-row: 3;
+  padding-inline: 8px;
+  word-break: keep-all;
+}
+@media (max-width: 640px) {
+  .year-line {
+    grid-auto-flow: row;
+    text-align: left;
+  }
+  .year-line li {
+    grid-template: auto / 14px 64px 1fr;
+    justify-items: start;
+    padding-block: 12px;
+    background: linear-gradient(var(--accent-line), var(--accent-line)) 6px 0 / 1px 100% no-repeat;
+  }
+  .year-line li::after {
+    grid-area: 1 / 1;
+  }
+  .year-line span {
+    grid-area: 1 / 2;
+  }
+  .year-line strong {
+    grid-area: 1 / 3;
+  }
+}

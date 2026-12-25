@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import { activities, channels, eventLabel, games, history, historyIntro, joinHref, rotatingWords, shortIntro, showcases } from "./content";
+import { activities, channels, eventLabel, games, history, historyIntro, joinHref, rotatingWords, yearPlan, shortIntro, showcases } from "./content";
 import type { Game, MediaAsset } from "./content";
 import { CountUp, useReveal } from "./motion";
 
@@ -675,6 +675,15 @@ function Home() {
             활동 전체 보기
           </Button>
         </SectionHead>
+        <p className="home-intro">{shortIntro}</p>
+        <ol className="year-line" aria-label="1년 활동 흐름">
+          {yearPlan.map(({ when, title }) => (
+            <li key={when}>
+              <span>{when}</span>
+              <strong>{title}</strong>
+            </li>
+          ))}
+        </ol>
         <div className="four-grid activity-preview">
           {activityPreview.map(({ title, label, description, activityId }, i) => (
             <a className="card detail-card" key={title} href={`#/about/${activityId}`}>
