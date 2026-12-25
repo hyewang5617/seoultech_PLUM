@@ -320,14 +320,7 @@ main {
 }
 .keyword-pill {
   display: inline-block;
-  margin-bottom: 14px;
-  padding: 7px 16px;
-  border: 1px solid var(--accent-line);
-  border-radius: 999px;
-  background: var(--accent-surface);
   color: var(--accent-text);
-  font-size: 14px;
-  font-weight: 700;
 }
 .keyword-stack {
   display: grid;
@@ -343,13 +336,6 @@ main {
 }
 .pill-unit {
   white-space: nowrap;
-}
-.pill-unit .keyword-pill {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  font-size: inherit;
 }
 .pill-unit .keyword-stack {
   justify-items: end;

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import { activities, channels, eventLabel, games, history, historyIntro, joinHref, pillWords, rotatingWords, shortIntro, showcases } from "./content";
+import { activities, channels, eventLabel, games, history, historyIntro, joinHref, rotatingWords, shortIntro, showcases } from "./content";
 import type { Game, MediaAsset } from "./content";
 import { CountUp, useReveal } from "./motion";
 
@@ -670,7 +670,6 @@ function Home() {
         <GameMarquee entries={ranked} />
       </section>
       <section className="shell section">
-        <KeywordPill words={pillWords} />
         <SectionHead label="02 / ACTIVITIES" title="PLUM 활동">
           <Button href="#/about" variant="ghost" icon="arrow">
             활동 전체 보기
