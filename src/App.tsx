@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import { activities, channels, eventLabel, games, heroPhrases, history, historyIntro, shortIntro, showcases } from "./content";
+import { activities, channels, eventLabel, games, history, historyIntro, joinHref, rotatingWords, yearPlan, shortIntro, showcases } from "./content";
 import type { Game, MediaAsset } from "./content";
 import { CountUp, useReveal } from "./motion";
 
@@ -248,23 +248,6 @@ const cubePieces = [
   },
 ] as const;
 
-function HeroRotator() {
-  const [index, setIndex] = useState(0);
-  useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(
-      () => setIndex((current) => (current + 1) % heroPhrases.length),
-      2200,
-    );
-    return () => window.clearInterval(timer);
-  }, []);
-  return (
-    <p className="hero-rotator">
-      PLUM에서 <em key={index}>{heroPhrases[index]}</em>
-    </p>
-  );
-}
-
 function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
@@ -274,7 +257,18 @@ function Hero() {
             PLUM<span>.</span>
           </h1>
           <p className="hero-subtitle">서울과학기술대학교 게임개발동아리</p>
-          <HeroRotator />
+          <p className="hero-rotator">
+            <span className="sr-only">
+              게임을 좋아하는 우리가 모여, {rotatingWords[0]}의 기회를 만들어요.
+            </span>
+            <span aria-hidden="true">
+              게임을 좋아하는 우리가 모여,{" "}
+              <span className="pill-unit">
+                <KeywordPill words={rotatingWords} />의
+              </span>{" "}
+              기회를 만들어요.
+            </span>
+          </p>
         </div>
         <div className="hero-art">
           <div className="art-orbit orbit-one" />
@@ -396,15 +390,17 @@ function ChannelLinks({ contactOnly = false }: { contactOnly?: boolean }) {
   );
 }
 
-function Footer() {
+function Footer({ hideContact = false }: { hideContact?: boolean }) {
   return (
     <>
-      <aside className="contact-band" id="contact" aria-label="문의하기" tabIndex={-1}>
-        <div className="shell">
-          <strong>문의</strong>
-          <ChannelLinks contactOnly />
-        </div>
-      </aside>
+      {!hideContact && (
+        <aside className="contact-band" id="contact" aria-label="문의하기" tabIndex={-1}>
+          <div className="shell">
+            <strong>문의</strong>
+            <ChannelLinks contactOnly />
+          </div>
+        </aside>
+      )}
       <footer className="site-footer">
         <div className="shell">
           <div className="footer-main">
@@ -590,6 +586,79 @@ function jumpToSection(id: string) {
   target?.scrollIntoView({ block: "start" });
 }
 
+// 주소가 비어 있는 항목은 누를 수 없는 "공개 예정" 카드로 보여줍니다.
+function JoinSection() {
+  const items = [{ label: "가입 신청", href: joinHref }, ...channels.slice(0, 2)];
+  return (
+    <section className="shell section home-history" id="contact" aria-label="가입·문의" tabIndex={-1}>
+      <SectionHead label="04 / JOIN US" title="가입·문의" />
+      <div className="four-grid">
+        {items.map(({ label, href }) => {
+          const body = (
+            <>
+              <span className="index-label">{label}</span>
+              <h3>{href ? "바로가기" : "공개 예정"}</h3>
+            </>
+          );
+          return href ? (
+            <a className="card detail-card" key={label} href={href}>
+              {body}
+            </a>
+          ) : (
+            <div className="card detail-card" key={label}>
+              {body}
+            </div>
+          );
+        })}
+        <div className="card detail-card">
+          <span className="index-label">동아리방</span>
+          <h3>미래관 222호</h3>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function KeywordPill({ words }: { words: string[] }) {
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let timer = 0;
+    const sync = () => {
+      window.clearInterval(timer);
+      if (document.hidden) return;
+      timer = window.setInterval(
+        () => setIndex((current) => (current + 1) % words.length),
+        3000,
+      );
+    };
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [words]);
+  return (
+    <span className="keyword-pill">
+      <span className="sr-only">{words[index]}</span>
+      {/* 모든 단어를 같은 칸에 겹쳐 가장 긴 단어 크기로 고정합니다. */}
+      <span className="keyword-stack" aria-hidden="true">
+        {words.map((word, i) => (
+          <span
+            key={word}
+            className={
+              i === index ? "on" : i === (index + words.length - 1) % words.length ? "prev" : undefined
+            }
+          >
+            {word}
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+}
+
 function Home() {
   return (
     <>
@@ -606,6 +675,14 @@ function Home() {
             활동 전체 보기
           </Button>
         </SectionHead>
+        <ol className="year-line" aria-label="1년 활동 흐름">
+          {yearPlan.map(({ when, title }) => (
+            <li key={when}>
+              <span>{when}</span>
+              <strong>{title}</strong>
+            </li>
+          ))}
+        </ol>
         <div className="four-grid activity-preview">
           {activityPreview.map(({ title, label, description, activityId }, i) => (
             <a className="card detail-card" key={title} href={`#/about/${activityId}`}>
@@ -644,6 +721,7 @@ function Home() {
             ))}
         </ol>
       </section>
+      <JoinSection />
     </>
   );
 }
@@ -1143,7 +1221,7 @@ export default function App() {
           <Home />
         )}
       </main>
-      <Footer />
+      <Footer hideContact={page === "home"} />
       {game && (
         <GameDetail
           key={game.id}

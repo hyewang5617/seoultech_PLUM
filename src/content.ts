@@ -70,6 +70,9 @@ export const games: Game[] = [
 ];
 
 // 공식 주소가 확인되면 입력합니다. 이메일은 mailto:를 포함합니다.
+// 가입 신청 폼 주소 (https://)
+export const joinHref = "";
+
 export const channels = [
   { label: "이메일", href: "" },
   { label: "Instagram", href: "" },
@@ -79,13 +82,15 @@ export const channels = [
 export const shortIntro =
   "서울과학기술대학교 게임개발동아리 PLUM은 2002년부터 게임을 만들고 함께 배우는 활동을 이어오고 있습니다. 프로그래밍과 게임 엔진 스터디에서 시작해 팀 프로젝트, 게임잼, 게임 토론회까지, 게임을 좋아하는 사람들이 창작의 경험을 나누는 곳입니다.";
 
-// 홈 첫 화면에서 "PLUM에서" 뒤에 번갈아 나오는 문구
-export const heroPhrases = [
-  "팀원을 구해요",
-  "게임을 만들어요",
-  "아트를 배워요",
-  "프로그래밍을 공부해요",
-  "게임을 함께 즐겨요",
+// 홈 첫 화면 문장에서 번갈아 나오는 단어 (순서대로 반복)
+export const rotatingWords = ["게임 공유", "협업 경험", "네트워킹", "팀원 모집", "동기 부여"];
+
+// 홈의 1년 활동 줄. 과거 기록의 시기를 묶은 것이라, 올해 일정이 정해지면 여기서 고칩니다.
+export const yearPlan = [
+  { when: "3–6월", title: "스터디 · 토론회 · MT" },
+  { when: "7–8월", title: "여름방학 프로젝트" },
+  { when: "10월", title: "PLUMJAM" },
+  { when: "12–2월", title: "겨울방학 스터디" },
 ];
 
 export const historyIntro = [
