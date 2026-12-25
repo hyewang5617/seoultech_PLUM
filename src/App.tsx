@@ -133,7 +133,13 @@ const nav = [
   ["intro", "동아리 소개"],
   ["archive", "게임"],
   ["about", "활동"],
-  ["history", "PLUM의 역사"],
+];
+
+// 동아리 소개 안의 탭. 주소는 #/intro, #/history, #/community 입니다.
+const introTabs = [
+  ["intro", "인사말"],
+  ["history", "역사"],
+  ["community", "커뮤니티"],
 ];
 
 function Header({
@@ -798,11 +804,31 @@ function About({ current }: { current?: string }) {
   );
 }
 
-function Intro() {
+function Intro({ tab }: { tab: string }) {
   return (
     <>
       <PageHero label="ABOUT PLUM" title="동아리 소개" description={shortIntro} />
-      <div className="shell section four-grid" style={{ paddingBottom: "var(--section-space)" }}>
+      <nav className="shell sub-tabs" aria-label="동아리 소개 하위 메뉴">
+        {introTabs.map(([id, title]) => (
+          <a key={id} href={`#/${id}`} aria-current={tab === id ? "page" : undefined}>
+            {title}
+          </a>
+        ))}
+      </nav>
+      {tab === "history" ? <HistoryPanel /> : <div className="tab-empty" />}
+    </>
+  );
+}
+
+function HistoryPanel() {
+  return (
+    <>
+      <div className="shell history-intro">
+        {historyIntro.map((text) => (
+          <p key={text}>{text}</p>
+        ))}
+      </div>
+      <div className="shell four-grid">
         {[
           { label: "창립", value: <><CountUp from={new Date().getFullYear()} to={2002} />년</> },
           { label: "부원", value: <><CountUp to={85} />명</> },
@@ -815,16 +841,6 @@ function Intro() {
           </div>
         ))}
       </div>
-    </>
-  );
-}
-
-function HistoryPage() {
-  return (
-    <>
-      <PageHero quiet label="03 / SINCE 2002" title="PLUM의 역사" description={historyIntro[0]}>
-        <p style={{ marginTop: 12 }}>{historyIntro[1]}</p>
-      </PageHero>
       <div className="shell history-layout">
         <ol className="timeline" aria-label="오래된 기록부터 보는 PLUM 연혁">
           {history.map((entry) => (
@@ -1154,10 +1170,8 @@ export default function App() {
       // The current theme still works when browser storage is unavailable.
     }
   };
-  const page =
-    route === "intro" || route === "about" || route === "archive" || route === "history"
-      ? route
-      : "home";
+  const introTab = introTabs.some(([id]) => id === route) ? route : undefined;
+  const page = introTab ? "intro" : route === "about" || route === "archive" ? route : "home";
   const game = page === "archive" ? games.find((item) => item.id === detail) : undefined;
   useEffect(() => {
     const change = (event: HashChangeEvent) => {
@@ -1171,14 +1185,13 @@ export default function App() {
     window.addEventListener("hashchange", change);
     return () => window.removeEventListener("hashchange", change);
   }, []);
-  useReveal(page);
+  useReveal(`${page}/${introTab}`);
   useEffect(() => {
     const titles = {
       home: "서울과학기술대학교 게임개발동아리",
       intro: "동아리 소개",
       about: "활동",
       archive: "게임",
-      history: "PLUM의 역사",
     };
     document.title = `PLUM — ${titles[page]}`;
     window.scrollTo(0, 0);
@@ -1187,18 +1200,18 @@ export default function App() {
     if (route === "highlights" || route === "contact") jumpToSection(route);
     if (
       (page === "about" && activityPreview.some((activity) => activity.activityId === detail)) ||
-      (page === "history" && history.some((entry) => entry.id === detail))
+      (route === "history" && history.some((entry) => entry.id === detail))
     )
       jumpToSection(detail);
     // 2026년 플럼콘은 2026 연혁 항목에 합쳤으므로 옛 링크를 그쪽으로 보냅니다.
-    if (page === "history" && detail === "2026-plumcon") jumpToSection("2026-plumjam");
+    if (route === "history" && detail === "2026-plumcon") jumpToSection("2026-plumjam");
   }, [page, route, detail]);
   return (
     <>
       <Header page={page} theme={theme} onThemeChange={toggleTheme} />
       <main id="main-content">
-        {page === "intro" ? (
-          <Intro />
+        {introTab ? (
+          <Intro tab={introTab} />
         ) : page === "about" ? (
           <About current={detail} />
         ) : page === "archive" ? (
@@ -1206,8 +1219,6 @@ export default function App() {
             empty={detail === "empty"}
             eventRoute={showcases.find((event) => event.id === detail)?.id}
           />
-        ) : page === "history" ? (
-          <HistoryPage />
         ) : (
           <Home />
         )}

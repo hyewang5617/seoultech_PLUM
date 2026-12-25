@@ -1891,3 +1891,33 @@ main {
     grid-area: 1 / 3;
   }
 }
+
+/* 동아리 소개의 하위 탭 */
+.sub-tabs {
+  display: flex;
+  justify-content: center;
+  margin-block: 48px 64px;
+}
+.sub-tabs a {
+  padding: 8px clamp(16px, 4vw, 40px);
+  color: var(--muted);
+  font-size: clamp(16px, 2vw, 22px);
+  font-weight: 800;
+}
+.sub-tabs a + a {
+  border-left: 1px solid var(--accent-line);
+}
+.sub-tabs a[aria-current] {
+  color: var(--accent-text);
+}
+.tab-empty {
+  min-height: 320px;
+}
+.history-intro {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 48px;
+  color: var(--muted);
+  line-height: 1.8;
+  word-break: keep-all;
+}
