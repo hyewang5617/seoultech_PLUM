@@ -311,6 +311,25 @@ main {
   line-height: 1.75;
   word-break: keep-all;
 }
+.hero-rotator {
+  margin-top: 18px;
+  font-size: clamp(19px, 2.4vw, 30px);
+  font-weight: 700;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.hero-rotator em {
+  display: inline-block;
+  color: var(--accent-text);
+  font-style: normal;
+  animation: rotator-in 0.4s ease-out;
+}
+@keyframes rotator-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
 .hero-actions {
   display: flex;
   gap: 11px;

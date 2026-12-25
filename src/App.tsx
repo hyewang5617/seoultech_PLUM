@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import { activities, channels, eventLabel, games, history, historyIntro, shortIntro, showcases } from "./content";
+import { activities, channels, eventLabel, games, heroPhrases, history, historyIntro, shortIntro, showcases } from "./content";
 import type { Game, MediaAsset } from "./content";
 
 type Theme = "dark" | "light";
@@ -246,6 +246,23 @@ const cubePieces = [
   },
 ] as const;
 
+function HeroRotator() {
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(
+      () => setIndex((current) => (current + 1) % heroPhrases.length),
+      2200,
+    );
+    return () => window.clearInterval(timer);
+  }, []);
+  return (
+    <p className="hero-rotator">
+      PLUM에서 <em key={index}>{heroPhrases[index]}</em>
+    </p>
+  );
+}
+
 function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
@@ -255,7 +272,7 @@ function Hero() {
             PLUM<span>.</span>
           </h1>
           <p className="hero-subtitle">서울과학기술대학교 게임개발동아리</p>
-          <p className="hero-description">{shortIntro}</p>
+          <HeroRotator />
         </div>
         <div className="hero-art">
           <div className="art-orbit orbit-one" />
@@ -661,7 +678,7 @@ function About({ current }: { current?: string }) {
       <PageHero
         label="01 / ACTIVITIES"
         title="활동"
-        description="PLUM은 배우고, 만들고, 나누는 게임개발동아리입니다."
+        description={shortIntro}
       />
       <div className="shell activity-body">
         <ActivityJumpLinks current={current} />
