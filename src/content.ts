@@ -107,7 +107,7 @@ export const communities = [
     logo: "notion" as const,
     title: "노션",
     goal: "만들고 배운 과정을 포트폴리오로 보여줍니다.",
-    audience: "외부에도 보여주는 자료",
+    audience: "활동 기록",
     items: ["프로젝트 진행 과정", "스터디 내용", "포트폴리오 기록"],
     href: "https://app.notion.com/p/Plum-1e690c957a2e43c08c68430e29e05366?source=copy_link",
   },
