@@ -97,15 +97,15 @@ export const yearPlan = [
 export const communityIntro = "내부 자료는 지키고, 결과물은 보여주고, 사람은 잇기 위해 세 곳으로 나눠 씁니다.";
 export const communities = [
   {
-    role: "보관",
+    logo: "cafe" as const,
     title: "네이버 카페",
     goal: "플럼의 전통과 내부 자료를 지킵니다.",
     audience: "부원 내부용",
-    items: ["족보", "활동 사진", "회계", "기타 내부 자료"],
+    items: ["활동 사진", "회계", "기타 내부 자료"],
     href: "https://cafe.naver.com/seoultechplum",
   },
   {
-    role: "공개",
+    logo: "notion" as const,
     title: "노션",
     goal: "만들고 배운 과정을 포트폴리오로 보여줍니다.",
     audience: "외부에도 보여주는 자료",
@@ -113,7 +113,7 @@ export const communities = [
     href: "https://app.notion.com/p/Plum-1e690c957a2e43c08c68430e29e05366?source=copy_link",
   },
   {
-    role: "소통",
+    logo: "discord" as const,
     title: "디스코드",
     goal: "부원과 선배가 자유롭게 만납니다.",
     audience: "부원 · 플럼 출신 선배",

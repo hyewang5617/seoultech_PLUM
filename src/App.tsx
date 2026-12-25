@@ -826,15 +826,43 @@ function Intro({ tab }: { tab: string }) {
   );
 }
 
+// 서비스를 알아보는 용도의 간단한 표시입니다. 공식 로고 파일을 받으면 교체합니다.
+function BrandLogo({ name }: { name: "cafe" | "notion" | "discord" }) {
+  return (
+    <svg className="brand-logo" viewBox="0 0 24 24" aria-hidden="true">
+      {name === "cafe" ? (
+        <>
+          <rect width="24" height="24" rx="5" fill="#03c75a" />
+          <path d="M6 6h4l4 6V6h4v12h-4l-4-6v6H6z" fill="#fff" />
+        </>
+      ) : name === "notion" ? (
+        <>
+          <rect x="1" y="1" width="22" height="22" rx="4" fill="#fff" stroke="#000" strokeWidth="2" />
+          <path d="M6 6h4l5 8V6h3v12h-4L9 10v8H6z" fill="#000" />
+        </>
+      ) : (
+        <>
+          <rect width="24" height="24" rx="5" fill="#5865f2" />
+          <path d="M8 7q4-2 8 0 3 4 3 9-2 2-4 2l-1-2q-2 1-4 0l-1 2q-2 0-4-2 0-5 3-9z" fill="#fff" />
+          <circle cx="9.5" cy="12.5" r="1.5" fill="#5865f2" />
+          <circle cx="14.5" cy="12.5" r="1.5" fill="#5865f2" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 function CommunityPanel() {
   return (
     <div className="shell community">
       <p className="community-intro">{communityIntro}</p>
       <div className="community-grid">
-        {communities.map(({ role, title, goal, audience, items, href }) => (
+        {communities.map(({ logo, title, goal, audience, items, href }) => (
           <article className="card detail-card" key={title}>
-            <span className="community-role">{role}</span>
-            <h2>{title}</h2>
+            <h2>
+              <BrandLogo name={logo} />
+              {title}
+            </h2>
             <p>{goal}</p>
             <span className="index-label">{audience}</span>
             <ul>
