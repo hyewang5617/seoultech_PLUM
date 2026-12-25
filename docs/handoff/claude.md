@@ -54,3 +54,7 @@
 ## 2026-12-25 창립 연도 카운트다운
 - 한 일: 창립 카드 숫자가 올해에서 2002까지 줄어들며 표시.
 - 바꾼 파일: `src/motion.tsx`, `src/App.tsx`
+
+## 2026-12-25 홈 가입·문의 안내
+- 한 일: 사용자 요청으로 홈 아래에 "가입·문의" 영역 추가(가입 신청·이메일·Instagram·동아리방). 홈에서는 기존 문의 띠 대신 이 영역이 `#contact`. 주소는 `src/content.ts`의 `joinHref`, `channels`에 넣으면 링크가 됨(이메일은 `mailto:` 포함). 현재 모두 "공개 예정".
+- 바꾼 파일: `src/content.ts`, `src/App.tsx` (브랜치 `claude/join-contact`, main 기준)

@@ -70,6 +70,9 @@ export const games: Game[] = [
 ];
 
 // 공식 주소가 확인되면 입력합니다. 이메일은 mailto:를 포함합니다.
+// 가입 신청 폼 주소 (https://)
+export const joinHref = "";
+
 export const channels = [
   { label: "이메일", href: "" },
   { label: "Instagram", href: "" },

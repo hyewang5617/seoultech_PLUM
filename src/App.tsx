@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import { activities, channels, eventLabel, games, heroPhrases, history, historyIntro, shortIntro, showcases } from "./content";
+import { activities, channels, eventLabel, games, heroPhrases, history, historyIntro, joinHref, shortIntro, showcases } from "./content";
 import type { Game, MediaAsset } from "./content";
 import { CountUp, useReveal } from "./motion";
 
@@ -396,15 +396,17 @@ function ChannelLinks({ contactOnly = false }: { contactOnly?: boolean }) {
   );
 }
 
-function Footer() {
+function Footer({ hideContact = false }: { hideContact?: boolean }) {
   return (
     <>
-      <aside className="contact-band" id="contact" aria-label="문의하기" tabIndex={-1}>
-        <div className="shell">
-          <strong>문의</strong>
-          <ChannelLinks contactOnly />
-        </div>
-      </aside>
+      {!hideContact && (
+        <aside className="contact-band" id="contact" aria-label="문의하기" tabIndex={-1}>
+          <div className="shell">
+            <strong>문의</strong>
+            <ChannelLinks contactOnly />
+          </div>
+        </aside>
+      )}
       <footer className="site-footer">
         <div className="shell">
           <div className="footer-main">
@@ -590,6 +592,39 @@ function jumpToSection(id: string) {
   target?.scrollIntoView({ block: "start" });
 }
 
+// 주소가 비어 있는 항목은 누를 수 없는 "공개 예정" 카드로 보여줍니다.
+function JoinSection() {
+  const items = [{ label: "가입 신청", href: joinHref }, ...channels.slice(0, 2)];
+  return (
+    <section className="shell section home-history" id="contact" aria-label="가입·문의" tabIndex={-1}>
+      <SectionHead label="04 / JOIN US" title="가입·문의" />
+      <div className="four-grid">
+        {items.map(({ label, href }) => {
+          const body = (
+            <>
+              <span className="index-label">{label}</span>
+              <h3>{href ? "바로가기" : "공개 예정"}</h3>
+            </>
+          );
+          return href ? (
+            <a className="card detail-card" key={label} href={href}>
+              {body}
+            </a>
+          ) : (
+            <div className="card detail-card" key={label}>
+              {body}
+            </div>
+          );
+        })}
+        <div className="card detail-card">
+          <span className="index-label">동아리방</span>
+          <h3>미래관 222호</h3>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Home() {
   return (
     <>
@@ -644,6 +679,7 @@ function Home() {
             ))}
         </ol>
       </section>
+      <JoinSection />
     </>
   );
 }
@@ -1143,7 +1179,7 @@ export default function App() {
           <Home />
         )}
       </main>
-      <Footer />
+      <Footer hideContact={page === "home"} />
       {game && (
         <GameDetail
           key={game.id}
