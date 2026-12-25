@@ -647,7 +647,7 @@ function Home() {
         <FeatureSlider entries={ranked} />
       </section>
       <section className="shell section">
-        <SectionHead label="02 / ACTIVITIES" title="PLUM에서 하는 일">
+        <SectionHead label="02 / ACTIVITIES" title="PLUM 활동">
           <Button href="#/about" variant="ghost" icon="arrow">
             활동 전체 보기
           </Button>
