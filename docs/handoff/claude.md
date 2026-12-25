@@ -63,3 +63,9 @@
 - 한 일: 홈의 "PLUM에서 ~" 줄을 "게임 공유, 그리고 함께 만드는 즐거움."으로 바꾸고 첫 단어만 2.2초마다 교체(가장 긴 단어 기준 너비 고정, 탭 숨김 시 정지, 모션 줄이기면 첫 단어 고정, 스크린리더는 문장 한 번).
 - 바꾼 파일: `src/content.ts`(`rotatingWords`), `src/App.tsx`, `src/index.css` (브랜치 `claude/hero-rotating-word`, `claude/join-contact` 위)
 - 확인: 빌드, 1440px·390px 한 줄·흔들림 없음, 5단어 순서, 테마·모바일 메뉴. 탭 숨김·모션 줄이기는 코드만 확인.
+
+## 2026-12-25 알약 라벨 회전 키워드
+- 한 일: 홈 "PLUM 활동" 섹션 위에 알약 라벨 추가. 5개 단어를 3초마다 0.5s 교차 페이드, 크기는 가장 긴 단어 기준(grid로 겹침), 탭 숨김 시 정지, 모션 줄이기면 첫 단어 고정, aria-live 없음.
+- 바꾼 파일: `src/content.ts`(`pillWords`), `src/App.tsx`, `src/index.css` (브랜치 `claude/keyword-pill`, `claude/hero-rotating-word` 위)
+- 참고: 히어로 문장의 회전 단어와 같은 5개 단어가 홈에 두 곳에서 따로 돈다.
+- 확인: 빌드, 1440px·390px 크기 고정, 순서, 두 테마 대비(9.95 / 7.37), 모바일 메뉴. 탭 숨김·모션 줄이기는 코드만 확인.

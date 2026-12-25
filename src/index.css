@@ -318,6 +318,29 @@ main {
   line-height: 1.5;
   word-break: keep-all;
 }
+.keyword-pill {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 7px 16px;
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  background: var(--accent-surface);
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 700;
+}
+.keyword-stack {
+  display: grid;
+  justify-items: center;
+}
+.keyword-stack > span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.keyword-stack > .on {
+  opacity: 1;
+}
 .rot {
   display: inline-grid;
 }

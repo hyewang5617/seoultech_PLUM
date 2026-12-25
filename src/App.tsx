@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import { activities, channels, eventLabel, games, history, historyIntro, joinHref, rotatingWords, shortIntro, showcases } from "./content";
+import { activities, channels, eventLabel, games, history, historyIntro, joinHref, pillWords, rotatingWords, shortIntro, showcases } from "./content";
 import type { Game, MediaAsset } from "./content";
 import { CountUp, useReveal } from "./motion";
 
@@ -665,6 +665,41 @@ function JoinSection() {
   );
 }
 
+function KeywordPill() {
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let timer = 0;
+    const sync = () => {
+      window.clearInterval(timer);
+      if (document.hidden) return;
+      timer = window.setInterval(
+        () => setIndex((current) => (current + 1) % pillWords.length),
+        3000,
+      );
+    };
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
+  return (
+    <p className="keyword-pill">
+      <span className="sr-only">{pillWords[index]}</span>
+      {/* 모든 단어를 같은 칸에 겹쳐 가장 긴 단어 크기로 고정합니다. */}
+      <span className="keyword-stack" aria-hidden="true">
+        {pillWords.map((word, i) => (
+          <span key={word} className={i === index ? "on" : undefined}>
+            {word}
+          </span>
+        ))}
+      </span>
+    </p>
+  );
+}
+
 function Home() {
   return (
     <>
@@ -676,6 +711,7 @@ function Home() {
         <GameMarquee entries={ranked} />
       </section>
       <section className="shell section">
+        <KeywordPill />
         <SectionHead label="02 / ACTIVITIES" title="PLUM 활동">
           <Button href="#/about" variant="ghost" icon="arrow">
             활동 전체 보기
