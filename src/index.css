@@ -1910,3 +1910,15 @@ main {
   line-height: 1.8;
   word-break: keep-all;
 }
+
+/* 커뮤니티 탭 */
+.community-list {
+  display: grid;
+  gap: 24px;
+  padding-bottom: var(--section-space);
+}
+.community-list p {
+  margin-bottom: 24px;
+  white-space: pre-line;
+  word-break: keep-all;
+}

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import { activities, channels, eventLabel, games, history, historyIntro, joinHref, rotatingWords, yearPlan, shortIntro, showcases } from "./content";
+import { activities, channels, communities, eventLabel, games, history, historyIntro, joinHref, rotatingWords, yearPlan, shortIntro, showcases } from "./content";
 import type { Game, MediaAsset } from "./content";
 import { useReveal } from "./motion";
 
@@ -815,8 +815,34 @@ function Intro({ tab }: { tab: string }) {
           </a>
         ))}
       </nav>
-      {tab === "history" ? <HistoryPanel /> : <div className="tab-empty" />}
+      {tab === "history" ? (
+        <HistoryPanel />
+      ) : tab === "community" ? (
+        <CommunityPanel />
+      ) : (
+        <div className="tab-empty" />
+      )}
     </>
+  );
+}
+
+function CommunityPanel() {
+  return (
+    <div className="shell community-list">
+      {communities.map(({ title, body, href }) => (
+        <article className="card detail-card" key={title}>
+          <h2>{title}</h2>
+          <p>{body}</p>
+          {href ? (
+            <Button href={href} variant="ghost" icon="diagonal">
+              {title} 바로가기
+            </Button>
+          ) : (
+            <span className="index-label">링크 공개 예정</span>
+          )}
+        </article>
+      ))}
+    </div>
   );
 }
 
