@@ -18,7 +18,8 @@ $('#site-header').outerHTML = `
 $('#site-footer').outerHTML = `
 <footer class="footer"><div class="wrap foot">
   <div><a href="index.html" class="logo"><span class="logo-mark">P</span>PLUM</a>
-    <p>서울과학기술대학교 게임개발동아리</p></div>
+    <p>서울과학기술대학교 게임개발동아리</p>
+    <p class="addr">동아리방 · 미래관 222호<br><span lang="en">Room 222, Mirae Hall, SeoulTech</span></p></div>
   <div class="links"><a href="${L.instagram}">Instagram</a><a href="${L.youtube}">YouTube</a><a href="${L.mail}">Mail</a></div>
   <small>Copyright © PLUM. All rights reserved. · 본 사이트의 내용은 임시(더미) 데이터입니다.</small>
 </div></footer>`;

@@ -198,3 +198,5 @@ h2{font-size:clamp(28px,4vw,44px);font-weight:900;line-height:1.3;letter-spacing
 @media(max-width:860px){.tabs{top:68px}.marquee{margin:32px 0}.pcard{width:220px}}
 @media(max-width:560px){.acc .row{flex-wrap:wrap;gap:8px}.acc .row .title{flex-basis:100%;order:3}}
 #latest .center{margin-top:40px}
+
+.foot .addr{font-size:13px;line-height:1.6}.foot .addr span{color:#6f6987}.info small{display:block;font-weight:400;font-size:13px;color:#e9d5ff}
