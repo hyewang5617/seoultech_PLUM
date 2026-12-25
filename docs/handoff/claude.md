@@ -16,3 +16,9 @@
 - 한 일: 저장된 선택이 없으면 화이트 테마로 시작. 홈 첫 화면의 "SEOULTECH / GAME DEV CLUB" 배지 삭제.
 - 바꾼 파일: `index.html`, `src/App.tsx`
 - 상대에게 요청: 없음.
+
+## 2026-12-25 홈 큐브 조각 애니메이션
+- 한 일: 홈 첫 화면의 큐브 로고를 사용자 제공 누끼 4조각으로 바꾸고 조각마다 시차를 두고 위아래로 움직이게 함(동작 줄이기 설정에서는 정지).
+- 만든 파일: `public/cube-{top,left,right,center}.png`
+- 바꾼 파일: `src/App.tsx`, `src/index.css`
+- 상대에게 요청: public/은 Codex 소유 경로라 알림. 조각 PNG를 최적화하면 파일명과 비율을 유지해 주세요.

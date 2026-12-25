@@ -225,6 +225,14 @@ const pixels = [
   [94, 44, 3],
 ];
 
+// plum-pixel.png(1024x1024) 안에서 각 조각이 놓이는 자리: [파일, x, y, 너비, 높이]
+const cubePieces = [
+  ["center", 381, 395, 238, 224],
+  ["left", 145, 321, 342, 560],
+  ["top", 234, 114, 589, 282],
+  ["right", 529, 321, 350, 555],
+] as const;
+
 function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
@@ -270,7 +278,22 @@ function Hero() {
               }
             />
           ))}
-          <Logo pixel />
+          <div className="cube">
+            {cubePieces.map(([name, x, y, w, h], index) => (
+              <img
+                key={name}
+                src={`${import.meta.env.BASE_URL}cube-${name}.png`}
+                alt=""
+                style={{
+                  left: `${x / 10.24}%`,
+                  top: `${y / 10.24}%`,
+                  width: `${w / 10.24}%`,
+                  height: `${h / 10.24}%`,
+                  animationDelay: `${index * -1.5}s`,
+                }}
+              />
+            ))}
+          </div>
         </div>
         <a className="hero-scroll" href="#/highlights" aria-label="아래로 스크롤">
           <Icon name="down" size={14} /> SCROLL TO EXPLORE
