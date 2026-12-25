@@ -1862,13 +1862,6 @@ main {
 }
 
 /* 홈의 1년 활동 줄 */
-.home-intro {
-  max-width: 720px;
-  margin-bottom: 40px;
-  color: var(--muted);
-  line-height: 1.8;
-  word-break: keep-all;
-}
 .year-line {
   display: grid;
   grid-auto-flow: column;

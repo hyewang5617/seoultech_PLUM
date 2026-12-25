@@ -675,7 +675,6 @@ function Home() {
             활동 전체 보기
           </Button>
         </SectionHead>
-        <p className="home-intro">{shortIntro}</p>
         <ol className="year-line" aria-label="1년 활동 흐름">
           {yearPlan.map(({ when, title }) => (
             <li key={when}>
