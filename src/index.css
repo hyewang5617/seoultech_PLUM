@@ -1068,17 +1068,6 @@ main {
   opacity: 1;
   translate: none;
 }
-.count-up {
-  display: inline-grid;
-  justify-items: end;
-  font-variant-numeric: tabular-nums;
-}
-.count-up > * {
-  grid-area: 1 / 1;
-}
-.count-up > :first-child {
-  opacity: 0;
-}
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;

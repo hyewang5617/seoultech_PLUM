@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { activities, channels, eventLabel, games, history, historyIntro, joinHref, rotatingWords, yearPlan, shortIntro, showcases } from "./content";
 import type { Game, MediaAsset } from "./content";
-import { CountUp, useReveal } from "./motion";
+import { useReveal } from "./motion";
 
 type Theme = "dark" | "light";
 type IconName =
@@ -826,19 +826,6 @@ function HistoryPanel() {
       <div className="shell history-intro">
         {historyIntro.map((text) => (
           <p key={text}>{text}</p>
-        ))}
-      </div>
-      <div className="shell four-grid">
-        {[
-          { label: "창립", value: <><CountUp from={new Date().getFullYear()} to={2002} />년</> },
-          { label: "부원", value: <><CountUp to={85} />명</> },
-          { label: "2026 PLUMJAM 출품작", value: <><CountUp to={games.length} />편</> },
-          { label: "동아리방", value: "미래관 222호" },
-        ].map(({ label, value }) => (
-          <div className="card detail-card" key={label}>
-            <span className="index-label">{label}</span>
-            <h2>{value}</h2>
-          </div>
         ))}
       </div>
       <div className="shell history-layout">
