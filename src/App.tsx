@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import { activities, channels, eventLabel, games, history, historyIntro, joinHref, rotatingWords, yearPlan, shortIntro, showcases } from "./content";
+import { activities, channels, communities, eventLabel, games, history, historyIntro, joinHref, rotatingWords, yearPlan, shortIntro, showcases } from "./content";
 import type { Game, MediaAsset } from "./content";
-import { CountUp, useReveal } from "./motion";
+import { useReveal } from "./motion";
 
 type Theme = "dark" | "light";
 type IconName =
@@ -133,7 +133,13 @@ const nav = [
   ["intro", "동아리 소개"],
   ["archive", "게임"],
   ["about", "활동"],
-  ["history", "PLUM의 역사"],
+];
+
+// 동아리 소개 안의 탭. 주소는 #/intro, #/history, #/community 입니다.
+const introTabs = [
+  ["intro", "인사말"],
+  ["history", "역사"],
+  ["community", "커뮤니티"],
 ];
 
 function Header({
@@ -667,8 +673,8 @@ function Home() {
           </Button>
         </SectionHead>
         <ol className="year-line" aria-label="1년 활동 흐름">
-          {yearPlan.map(({ when, title }) => (
-            <li key={when}>
+          {yearPlan.map(({ when, title }, i) => (
+            <li key={when} style={{ "--i": i } as CSSProperties}>
               <span>{when}</span>
               <strong>{title}</strong>
             </li>
@@ -798,33 +804,93 @@ function About({ current }: { current?: string }) {
   );
 }
 
-function Intro() {
+function Intro({ tab }: { tab: string }) {
   return (
     <>
       <PageHero label="ABOUT PLUM" title="동아리 소개" description={shortIntro} />
-      <div className="shell section four-grid" style={{ paddingBottom: "var(--section-space)" }}>
-        {[
-          { label: "창립", value: <><CountUp from={new Date().getFullYear()} to={2002} />년</> },
-          { label: "부원", value: <><CountUp to={85} />명</> },
-          { label: "2026 PLUMJAM 출품작", value: <><CountUp to={games.length} />편</> },
-          { label: "동아리방", value: "미래관 222호" },
-        ].map(({ label, value }) => (
-          <div className="card detail-card" key={label}>
-            <span className="index-label">{label}</span>
-            <h2>{value}</h2>
-          </div>
+      <nav className="shell sub-tabs" aria-label="동아리 소개 하위 메뉴">
+        {introTabs.map(([id, title]) => (
+          <a key={id} href={`#/${id}`} aria-current={tab === id ? "page" : undefined}>
+            {title}
+          </a>
         ))}
-      </div>
+      </nav>
+      {tab === "history" ? (
+        <HistoryPanel />
+      ) : tab === "community" ? (
+        <CommunityPanel />
+      ) : (
+        <div className="tab-empty" />
+      )}
     </>
   );
 }
 
-function HistoryPage() {
+// 서비스를 알아보는 용도의 간단한 표시입니다. 공식 로고 파일을 받으면 교체합니다.
+function BrandLogo({ name }: { name: "cafe" | "notion" | "discord" }) {
+  return (
+    <svg className="brand-logo" viewBox="0 0 24 24" aria-hidden="true">
+      {name === "cafe" ? (
+        <>
+          <rect width="24" height="24" rx="5" fill="#03c75a" />
+          <path d="M6 6h4l4 6V6h4v12h-4l-4-6v6H6z" fill="#fff" />
+        </>
+      ) : name === "notion" ? (
+        <>
+          <rect x="1" y="1" width="22" height="22" rx="4" fill="#fff" stroke="#000" strokeWidth="2" />
+          <path d="M6 6h4l5 8V6h3v12h-4L9 10v8H6z" fill="#000" />
+        </>
+      ) : (
+        <>
+          <rect width="24" height="24" rx="5" fill="#5865f2" />
+          <path d="M8 7q4-2 8 0 3 4 3 9-2 2-4 2l-1-2q-2 1-4 0l-1 2q-2 0-4-2 0-5 3-9z" fill="#fff" />
+          <circle cx="9.5" cy="12.5" r="1.5" fill="#5865f2" />
+          <circle cx="14.5" cy="12.5" r="1.5" fill="#5865f2" />
+        </>
+      )}
+    </svg>
+  );
+}
+
+function CommunityPanel() {
+  return (
+    <div className="shell community">
+      <div className="community-grid">
+        {communities.map(({ logo, title, goal, audience, items, href }) => (
+          <article className="card detail-card" key={title}>
+            <h2>
+              <BrandLogo name={logo} />
+              {title}
+            </h2>
+            <p>{goal}</p>
+            <span className="index-label">{audience}</span>
+            <ul>
+              {items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            {href ? (
+              <Button href={href} variant="ghost" icon="diagonal">
+                {title} 바로가기
+              </Button>
+            ) : (
+              <span className="community-soon">링크 공개 예정</span>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function HistoryPanel() {
   return (
     <>
-      <PageHero quiet label="03 / SINCE 2002" title="PLUM의 역사" description={historyIntro[0]}>
-        <p style={{ marginTop: 12 }}>{historyIntro[1]}</p>
-      </PageHero>
+      <div className="shell history-intro">
+        {historyIntro.map((text) => (
+          <p key={text}>{text}</p>
+        ))}
+      </div>
       <div className="shell history-layout">
         <ol className="timeline" aria-label="오래된 기록부터 보는 PLUM 연혁">
           {history.map((entry) => (
@@ -1154,10 +1220,8 @@ export default function App() {
       // The current theme still works when browser storage is unavailable.
     }
   };
-  const page =
-    route === "intro" || route === "about" || route === "archive" || route === "history"
-      ? route
-      : "home";
+  const introTab = introTabs.some(([id]) => id === route) ? route : undefined;
+  const page = introTab ? "intro" : route === "about" || route === "archive" ? route : "home";
   const game = page === "archive" ? games.find((item) => item.id === detail) : undefined;
   useEffect(() => {
     const change = (event: HashChangeEvent) => {
@@ -1171,14 +1235,13 @@ export default function App() {
     window.addEventListener("hashchange", change);
     return () => window.removeEventListener("hashchange", change);
   }, []);
-  useReveal(page);
+  useReveal(`${page}/${introTab}`);
   useEffect(() => {
     const titles = {
       home: "서울과학기술대학교 게임개발동아리",
       intro: "동아리 소개",
       about: "활동",
       archive: "게임",
-      history: "PLUM의 역사",
     };
     document.title = `PLUM — ${titles[page]}`;
     window.scrollTo(0, 0);
@@ -1187,18 +1250,18 @@ export default function App() {
     if (route === "highlights" || route === "contact") jumpToSection(route);
     if (
       (page === "about" && activityPreview.some((activity) => activity.activityId === detail)) ||
-      (page === "history" && history.some((entry) => entry.id === detail))
+      (route === "history" && history.some((entry) => entry.id === detail))
     )
       jumpToSection(detail);
     // 2026년 플럼콘은 2026 연혁 항목에 합쳤으므로 옛 링크를 그쪽으로 보냅니다.
-    if (page === "history" && detail === "2026-plumcon") jumpToSection("2026-plumjam");
+    if (route === "history" && detail === "2026-plumcon") jumpToSection("2026-plumjam");
   }, [page, route, detail]);
   return (
     <>
       <Header page={page} theme={theme} onThemeChange={toggleTheme} />
       <main id="main-content">
-        {page === "intro" ? (
-          <Intro />
+        {introTab ? (
+          <Intro tab={introTab} />
         ) : page === "about" ? (
           <About current={detail} />
         ) : page === "archive" ? (
@@ -1206,8 +1269,6 @@ export default function App() {
             empty={detail === "empty"}
             eventRoute={showcases.find((event) => event.id === detail)?.id}
           />
-        ) : page === "history" ? (
-          <HistoryPage />
         ) : (
           <Home />
         )}

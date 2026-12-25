@@ -93,6 +93,34 @@ export const yearPlan = [
   { when: "12–2월", title: "겨울방학 스터디" },
 ];
 
+// 동아리 소개 > 커뮤니티 탭. href가 비어 있으면 "링크 공개 예정"으로 표시합니다.
+export const communities = [
+  {
+    logo: "cafe" as const,
+    title: "네이버 카페",
+    goal: "플럼의 전통과 내부 자료를 지킵니다.",
+    audience: "부원 내부용",
+    items: ["활동 사진", "회계", "기타 내부 자료"],
+    href: "https://cafe.naver.com/seoultechplum",
+  },
+  {
+    logo: "notion" as const,
+    title: "노션",
+    goal: "만들고 배운 과정을 포트폴리오로 보여줍니다.",
+    audience: "활동 기록",
+    items: ["프로젝트 진행 과정", "스터디 내용", "포트폴리오 기록"],
+    href: "https://app.notion.com/p/Plum-1e690c957a2e43c08c68430e29e05366?source=copy_link",
+  },
+  {
+    logo: "discord" as const,
+    title: "디스코드",
+    goal: "부원과 선배가 자유롭게 만납니다.",
+    audience: "부원 · 플럼 출신 선배",
+    items: ["친목 · 게임팟", "비대면 프로젝트 회의", "취업 · 게임 엔진 정보", "자유 질문 · 게임 공유", "선배님과의 교류"],
+    href: "",
+  },
+];
+
 export const historyIntro = [
   "PLUM은 2002년 게임 제작 동아리로 출발했습니다. 초기에는 프로그래밍 학습과 경시대회 참가, 프로그램 개발을 함께했고, 이후 Unity·Unreal·게임메이커를 활용한 게임 제작과 팀 프로젝트의 기록을 쌓아왔습니다. 선배들의 경험과 동료들의 배움을 나누며, 직접 기획하고 구현한 결과물을 함께 선보이는 문화를 이어가고 있습니다.",
   "오늘의 PLUM은 게임 개발 스터디와 프로젝트, PLUMJAM, 플럼콘, 게임 토론회를 통해 다양한 방식으로 게임을 만나고 있습니다. 게임을 만드는 경험과 플레이를 돌아보는 대화, 서로의 작품을 나누는 시간을 통해 함께 성장합니다.",
