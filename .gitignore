@@ -1,0 +1,19 @@
+# 용량 큰 파일, 내부 자료는 커밋하지 않습니다
+*.zip
+*.exe
+*.pptx
+*.pdf
+*.mhtml
+notion_export/
+node_modules/
+.DS_Store
+
+# Figma export build outputs and local configuration
+dist/
+build/
+.cache/
+.vite/
+.env*
+*.tsbuildinfo
+vite.config.*.timestamp-*
+*-debug.log*

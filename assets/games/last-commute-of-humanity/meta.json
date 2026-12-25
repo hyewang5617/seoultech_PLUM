@@ -1,0 +1,16 @@
+{
+  "slug": "last-commute-of-humanity",
+  "title": "인간의 마지막 출근",
+  "files": {
+    "thumb": "thumb.webp",
+    "video": "preview.mp4",
+    "gif": null,
+    "shots": [
+      "shot-1.webp",
+      "shot-2.webp",
+      "shot-3.webp",
+      "shot-4.webp",
+      "shot-5.webp"
+    ]
+  }
+}
