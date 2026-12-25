@@ -58,3 +58,8 @@
 ## 2026-12-25 홈 가입·문의 안내
 - 한 일: 사용자 요청으로 홈 아래에 "가입·문의" 영역 추가(가입 신청·이메일·Instagram·동아리방). 홈에서는 기존 문의 띠 대신 이 영역이 `#contact`. 주소는 `src/content.ts`의 `joinHref`, `channels`에 넣으면 링크가 됨(이메일은 `mailto:` 포함). 현재 모두 "공개 예정".
 - 바꾼 파일: `src/content.ts`, `src/App.tsx` (브랜치 `claude/join-contact`, main 기준)
+
+## 2026-12-25 단어만 바뀌는 회전 문구
+- 한 일: 홈의 "PLUM에서 ~" 줄을 "게임 공유, 그리고 함께 만드는 즐거움."으로 바꾸고 첫 단어만 2.2초마다 교체(가장 긴 단어 기준 너비 고정, 탭 숨김 시 정지, 모션 줄이기면 첫 단어 고정, 스크린리더는 문장 한 번).
+- 바꾼 파일: `src/content.ts`(`rotatingWords`), `src/App.tsx`, `src/index.css` (브랜치 `claude/hero-rotating-word`, `claude/join-contact` 위)
+- 확인: 빌드, 1440px·390px 한 줄·흔들림 없음, 5단어 순서, 테마·모바일 메뉴. 탭 숨김·모션 줄이기는 코드만 확인.

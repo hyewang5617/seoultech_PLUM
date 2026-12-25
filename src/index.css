@@ -318,17 +318,26 @@ main {
   line-height: 1.5;
   word-break: keep-all;
 }
-.hero-rotator em {
+.rot {
+  display: inline-grid;
+}
+.rot > * {
+  grid-area: 1 / 1;
+}
+.rot-size {
+  visibility: hidden;
+}
+.rot em {
   display: inline-block;
   color: var(--accent-text);
   font-style: normal;
-  animation: rotator-in 0.4s ease-out;
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
 }
-@keyframes rotator-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
+.rot em.rot-out {
+  opacity: 0;
+  transform: translateY(-10px);
 }
 .hero-actions {
   display: flex;

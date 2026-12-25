@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import { activities, channels, eventLabel, games, heroPhrases, history, historyIntro, joinHref, shortIntro, showcases } from "./content";
+import { activities, channels, eventLabel, games, history, historyIntro, joinHref, rotatingWords, shortIntro, showcases } from "./content";
 import type { Game, MediaAsset } from "./content";
 import { CountUp, useReveal } from "./motion";
 
@@ -250,17 +250,57 @@ const cubePieces = [
 
 function HeroRotator() {
   const [index, setIndex] = useState(0);
+  const [leaving, setLeaving] = useState(false);
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(
-      () => setIndex((current) => (current + 1) % heroPhrases.length),
-      2200,
-    );
-    return () => window.clearInterval(timer);
+    let interval = 0;
+    let timeout = 0;
+    const stop = () => {
+      window.clearInterval(interval);
+      window.clearTimeout(timeout);
+    };
+    const sync = () => {
+      stop();
+      setLeaving(false);
+      if (document.hidden) return;
+      interval = window.setInterval(() => {
+        setLeaving(true);
+        timeout = window.setTimeout(() => {
+          setIndex((current) => (current + 1) % rotatingWords.length);
+          setLeaving(false);
+        }, 300);
+      }, 2200);
+    };
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      stop();
+      document.removeEventListener("visibilitychange", sync);
+    };
   }, []);
+  const rest = " 그리고 함께 만드는 즐거움.";
   return (
     <p className="hero-rotator">
-      PLUM에서 <em key={index}>{heroPhrases[index]}</em>
+      <span className="sr-only">
+        {rotatingWords[0]},{rest}
+      </span>
+      <span aria-hidden="true">
+        {/* 모든 단어를 겹쳐 두어 가장 긴 단어만큼 자리를 고정합니다. */}
+        <span className="rot">
+          {rotatingWords.map((word) => (
+            <span className="rot-size" key={word}>
+              {word},
+            </span>
+          ))}
+          <span>
+            <em className={leaving ? "rot-out" : undefined} aria-live="off">
+              {rotatingWords[index]}
+            </em>
+            ,
+          </span>
+        </span>
+        {rest}
+      </span>
     </p>
   );
 }
