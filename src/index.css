@@ -341,26 +341,14 @@ main {
 .keyword-stack > .on {
   opacity: 1;
 }
-.rot {
-  display: inline-grid;
+.pill-unit {
+  white-space: nowrap;
 }
-.rot > * {
-  grid-area: 1 / 1;
-}
-.rot-size {
-  visibility: hidden;
-}
-.rot em {
-  display: inline-block;
-  color: var(--accent-text);
-  font-style: normal;
-  transition:
-    opacity 0.3s,
-    transform 0.3s;
-}
-.rot em.rot-out {
-  opacity: 0;
-  transform: translateY(-10px);
+.pill-unit .keyword-pill {
+  margin: 4px 1px 0 0;
+  padding-block: 2px;
+  font-size: inherit;
+  vertical-align: baseline;
 }
 .hero-actions {
   display: flex;

@@ -248,63 +248,6 @@ const cubePieces = [
   },
 ] as const;
 
-function HeroRotator() {
-  const [index, setIndex] = useState(0);
-  const [leaving, setLeaving] = useState(false);
-  useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let interval = 0;
-    let timeout = 0;
-    const stop = () => {
-      window.clearInterval(interval);
-      window.clearTimeout(timeout);
-    };
-    const sync = () => {
-      stop();
-      setLeaving(false);
-      if (document.hidden) return;
-      interval = window.setInterval(() => {
-        setLeaving(true);
-        timeout = window.setTimeout(() => {
-          setIndex((current) => (current + 1) % rotatingWords.length);
-          setLeaving(false);
-        }, 300);
-      }, 2200);
-    };
-    sync();
-    document.addEventListener("visibilitychange", sync);
-    return () => {
-      stop();
-      document.removeEventListener("visibilitychange", sync);
-    };
-  }, []);
-  const rest = " 그리고 함께 만드는 즐거움.";
-  return (
-    <p className="hero-rotator">
-      <span className="sr-only">
-        {rotatingWords[0]},{rest}
-      </span>
-      <span aria-hidden="true">
-        {/* 모든 단어를 겹쳐 두어 가장 긴 단어만큼 자리를 고정합니다. */}
-        <span className="rot">
-          {rotatingWords.map((word) => (
-            <span className="rot-size" key={word}>
-              {word},
-            </span>
-          ))}
-          <span>
-            <em className={leaving ? "rot-out" : undefined} aria-live="off">
-              {rotatingWords[index]}
-            </em>
-            ,
-          </span>
-        </span>
-        {rest}
-      </span>
-    </p>
-  );
-}
-
 function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
@@ -314,7 +257,19 @@ function Hero() {
             PLUM<span>.</span>
           </h1>
           <p className="hero-subtitle">서울과학기술대학교 게임개발동아리</p>
-          <HeroRotator />
+          <p className="hero-rotator">
+            <span className="sr-only">
+              게임을 좋아하는 우리가 모여, {rotatingWords[0]}의 기회를 만들어요.
+            </span>
+            <span aria-hidden="true">
+              게임을 좋아하는 우리가 모여,
+              <br />
+              <span className="pill-unit">
+                <KeywordPill words={rotatingWords} />의
+              </span>{" "}
+              기회를 만들어요.
+            </span>
+          </p>
         </div>
         <div className="hero-art">
           <div className="art-orbit orbit-one" />
@@ -665,7 +620,7 @@ function JoinSection() {
   );
 }
 
-function KeywordPill() {
+function KeywordPill({ words }: { words: string[] }) {
   const [index, setIndex] = useState(0);
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -674,7 +629,7 @@ function KeywordPill() {
       window.clearInterval(timer);
       if (document.hidden) return;
       timer = window.setInterval(
-        () => setIndex((current) => (current + 1) % pillWords.length),
+        () => setIndex((current) => (current + 1) % words.length),
         3000,
       );
     };
@@ -684,19 +639,19 @@ function KeywordPill() {
       window.clearInterval(timer);
       document.removeEventListener("visibilitychange", sync);
     };
-  }, []);
+  }, [words]);
   return (
-    <p className="keyword-pill">
-      <span className="sr-only">{pillWords[index]}</span>
+    <span className="keyword-pill">
+      <span className="sr-only">{words[index]}</span>
       {/* 모든 단어를 같은 칸에 겹쳐 가장 긴 단어 크기로 고정합니다. */}
       <span className="keyword-stack" aria-hidden="true">
-        {pillWords.map((word, i) => (
+        {words.map((word, i) => (
           <span key={word} className={i === index ? "on" : undefined}>
             {word}
           </span>
         ))}
       </span>
-    </p>
+    </span>
   );
 }
 
@@ -711,7 +666,7 @@ function Home() {
         <GameMarquee entries={ranked} />
       </section>
       <section className="shell section">
-        <KeywordPill />
+        <KeywordPill words={pillWords} />
         <SectionHead label="02 / ACTIVITIES" title="PLUM 활동">
           <Button href="#/about" variant="ghost" icon="arrow">
             활동 전체 보기
