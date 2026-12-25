@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import { activities, channels, communities, eventLabel, games, history, historyIntro, joinHref, rotatingWords, yearPlan, shortIntro, showcases } from "./content";
+import { activities, channels, communities, communityIntro, eventLabel, games, history, historyIntro, joinHref, rotatingWords, yearPlan, shortIntro, showcases } from "./content";
 import type { Game, MediaAsset } from "./content";
 import { useReveal } from "./motion";
 
@@ -828,20 +828,30 @@ function Intro({ tab }: { tab: string }) {
 
 function CommunityPanel() {
   return (
-    <div className="shell community-list">
-      {communities.map(({ title, body, href }) => (
-        <article className="card detail-card" key={title}>
-          <h2>{title}</h2>
-          <p>{body}</p>
-          {href ? (
-            <Button href={href} variant="ghost" icon="diagonal">
-              {title} 바로가기
-            </Button>
-          ) : (
-            <span className="index-label">링크 공개 예정</span>
-          )}
-        </article>
-      ))}
+    <div className="shell community">
+      <p className="community-intro">{communityIntro}</p>
+      <div className="community-grid">
+        {communities.map(({ role, title, goal, audience, items, href }) => (
+          <article className="card detail-card" key={title}>
+            <span className="community-role">{role}</span>
+            <h2>{title}</h2>
+            <p>{goal}</p>
+            <span className="index-label">{audience}</span>
+            <ul>
+              {items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            {href ? (
+              <Button href={href} variant="ghost" icon="diagonal">
+                {title} 바로가기
+              </Button>
+            ) : (
+              <span className="community-soon">링크 공개 예정</span>
+            )}
+          </article>
+        ))}
+      </div>
     </div>
   );
 }
