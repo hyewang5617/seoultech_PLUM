@@ -89,3 +89,7 @@
 ## 2026-12-25 "PLUM 활동" 위 알약 삭제
 - 한 일: 활동 이름 알약과 `pillWords`, 알약 모양 CSS 삭제. 히어로 단어 회전은 유지.
 - 바꾼 파일: `src/App.tsx`, `src/content.ts`, `src/index.css`
+
+## 2026-12-25 검은색 파비콘
+- 한 일: 탭 아이콘을 흰 큐브에서 검은 큐브로 변경.
+- 만든 파일: `public/favicon-black.png` (public/은 Codex 소유 경로라 알림) / 바꾼 파일: `index.html`
