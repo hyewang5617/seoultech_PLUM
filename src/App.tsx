@@ -129,6 +129,7 @@ function SectionHead({
 }
 
 const nav = [
+  ["intro", "동아리 소개"],
   ["archive", "게임"],
   ["about", "활동"],
   ["history", "PLUM의 역사"],
@@ -678,7 +679,7 @@ function About({ current }: { current?: string }) {
       <PageHero
         label="01 / ACTIVITIES"
         title="활동"
-        description={shortIntro}
+        description="PLUM은 배우고, 만들고, 나누는 게임개발동아리입니다."
       />
       <div className="shell activity-body">
         <ActivityJumpLinks current={current} />
@@ -719,6 +720,26 @@ function About({ current }: { current?: string }) {
             </section>
           );
         })}
+      </div>
+    </>
+  );
+}
+
+function Intro() {
+  return (
+    <>
+      <PageHero label="ABOUT PLUM" title="동아리 소개" description={shortIntro} />
+      <div className="shell section four-grid" style={{ paddingBottom: "var(--section-space)" }}>
+        {[
+          ["창립", "2002년"],
+          ["부원", "85명"],
+          ["동아리방", "미래관 222호"],
+        ].map(([label, value]) => (
+          <div className="card detail-card" key={label}>
+            <span className="index-label">{label}</span>
+            <h2>{value}</h2>
+          </div>
+        ))}
       </div>
     </>
   );
@@ -1059,7 +1080,10 @@ export default function App() {
       // The current theme still works when browser storage is unavailable.
     }
   };
-  const page = route === "about" || route === "archive" || route === "history" ? route : "home";
+  const page =
+    route === "intro" || route === "about" || route === "archive" || route === "history"
+      ? route
+      : "home";
   const game = page === "archive" ? games.find((item) => item.id === detail) : undefined;
   useEffect(() => {
     const change = (event: HashChangeEvent) => {
@@ -1076,6 +1100,7 @@ export default function App() {
   useEffect(() => {
     const titles = {
       home: "서울과학기술대학교 게임개발동아리",
+      intro: "동아리 소개",
       about: "활동",
       archive: "게임",
       history: "PLUM의 역사",
@@ -1097,7 +1122,9 @@ export default function App() {
     <>
       <Header page={page} theme={theme} onThemeChange={toggleTheme} />
       <main id="main-content">
-        {page === "about" ? (
+        {page === "intro" ? (
+          <Intro />
+        ) : page === "about" ? (
           <About current={detail} />
         ) : page === "archive" ? (
           <Archive
