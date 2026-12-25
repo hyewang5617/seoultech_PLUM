@@ -1916,12 +1916,6 @@ main {
   padding-bottom: var(--section-space);
   word-break: keep-all;
 }
-.community-intro {
-  margin-bottom: 24px;
-  text-align: center;
-  font-size: 15px;
-  font-weight: 700;
-}
 .community-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

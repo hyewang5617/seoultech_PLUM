@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import { activities, channels, communities, communityIntro, eventLabel, games, history, historyIntro, joinHref, rotatingWords, yearPlan, shortIntro, showcases } from "./content";
+import { activities, channels, communities, eventLabel, games, history, historyIntro, joinHref, rotatingWords, yearPlan, shortIntro, showcases } from "./content";
 import type { Game, MediaAsset } from "./content";
 import { useReveal } from "./motion";
 
@@ -855,7 +855,6 @@ function BrandLogo({ name }: { name: "cafe" | "notion" | "discord" }) {
 function CommunityPanel() {
   return (
     <div className="shell community">
-      <p className="community-intro">{communityIntro}</p>
       <div className="community-grid">
         {communities.map(({ logo, title, goal, audience, items, href }) => (
           <article className="card detail-card" key={title}>

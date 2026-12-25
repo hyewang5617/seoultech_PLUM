@@ -94,7 +94,6 @@ export const yearPlan = [
 ];
 
 // 동아리 소개 > 커뮤니티 탭. href가 비어 있으면 "링크 공개 예정"으로 표시합니다.
-export const communityIntro = "내부 자료는 지키고, 결과물은 보여주고, 사람은 잇기 위해 세 곳으로 나눠 씁니다.";
 export const communities = [
   {
     logo: "cafe" as const,
