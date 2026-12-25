@@ -646,7 +646,12 @@ function KeywordPill({ words }: { words: string[] }) {
       {/* 모든 단어를 같은 칸에 겹쳐 가장 긴 단어 크기로 고정합니다. */}
       <span className="keyword-stack" aria-hidden="true">
         {words.map((word, i) => (
-          <span key={word} className={i === index ? "on" : undefined}>
+          <span
+            key={word}
+            className={
+              i === index ? "on" : i === (index + words.length - 1) % words.length ? "prev" : undefined
+            }
+          >
             {word}
           </span>
         ))}
