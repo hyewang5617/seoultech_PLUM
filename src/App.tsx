@@ -673,8 +673,8 @@ function Home() {
           </Button>
         </SectionHead>
         <ol className="year-line" aria-label="1년 활동 흐름">
-          {yearPlan.map(({ when, title }) => (
-            <li key={when}>
+          {yearPlan.map(({ when, title }, i) => (
+            <li key={when} style={{ "--i": i } as CSSProperties}>
               <span>{when}</span>
               <strong>{title}</strong>
             </li>

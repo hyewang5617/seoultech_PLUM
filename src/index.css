@@ -1970,3 +1970,42 @@ main {
     min-height: 0;
   }
 }
+
+/* 일정 줄: 보이면 왼쪽부터 선을 이어 그리고, 선이 닿은 항목을 차례로 보여줍니다. */
+.year-line.reveal {
+  opacity: 1;
+  translate: none;
+}
+.year-line li {
+  --draw: 0.5s;
+  background-position: left center;
+}
+.year-line.in li {
+  transition: background-size var(--draw) linear calc(var(--i) * var(--draw));
+}
+.year-line.in li::after,
+.year-line.in li > * {
+  transition: opacity 0.3s calc((var(--i) + 0.5) * var(--draw));
+}
+.year-line.reveal:not(.in) li {
+  background-size: 0 1px;
+}
+.year-line.reveal:not(.in) li::after,
+.year-line.reveal:not(.in) li > * {
+  opacity: 0;
+}
+@media (max-width: 640px) {
+  .year-line li {
+    background-position: 6px top;
+  }
+  .year-line.reveal:not(.in) li {
+    background-size: 1px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .year-line.in li,
+  .year-line.in li::after,
+  .year-line.in li > * {
+    transition: none;
+  }
+}
