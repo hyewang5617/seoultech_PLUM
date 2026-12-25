@@ -276,12 +276,6 @@ function Hero() {
           <div className="art-cross cross-one" />
           <div className="art-cross cross-two" />
           <div className="art-cross cross-three" />
-          <span className="art-tag art-top" aria-hidden="true">
-            FIG 01<span> / </span>PLUM CUBE
-          </span>
-          <span className="art-tag art-bottom" aria-hidden="true">
-            P<span> / </span>L<span> / </span>U<span> / </span>M
-          </span>
           {pixels.map(([x, y, s], index) => (
             <i
               className="pixel"
@@ -317,9 +311,6 @@ function Hero() {
         <a className="hero-scroll" href="#/highlights" aria-label="아래로 스크롤">
           <Icon name="down" size={14} /> SCROLL TO EXPLORE
         </a>
-        <span className="hero-index" aria-hidden="true">
-          SINCE 2002 <b>／</b> SEOUL, KR
-        </span>
       </div>
     </section>
   );

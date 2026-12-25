@@ -293,7 +293,7 @@ main {
   position: relative;
   font: 700 clamp(108px, 13vw, 188px)/0.92 var(--font-display);
   letter-spacing: -0.095em;
-  margin: 21px 0 15px -9px;
+  margin: 31px 0 25px -9px;
 }
 .hero h1 span,
 .page-hero h1 span {
@@ -312,7 +312,7 @@ main {
   word-break: keep-all;
 }
 .hero-rotator {
-  margin-top: 18px;
+  margin-top: 28px;
   font-size: clamp(12px, 1.2vw, 15px);
   font-weight: 700;
   line-height: 1.5;
@@ -445,23 +445,6 @@ main {
   left: 5%;
   bottom: 22%;
 }
-.art-tag {
-  position: absolute;
-  font: 600 10px/1 var(--font-display);
-  letter-spacing: 0.14em;
-  color: var(--muted);
-}
-.art-tag span {
-  color: var(--accent-text);
-}
-.art-top {
-  right: 8%;
-  top: 11%;
-}
-.art-bottom {
-  right: 17%;
-  bottom: 8%;
-}
 .pixel {
   position: absolute;
   left: var(--x);
@@ -475,8 +458,7 @@ main {
 .pixel:nth-of-type(3n) {
   background: var(--accent-text);
 }
-.hero-scroll,
-.hero-index {
+.hero-scroll {
   position: absolute;
   bottom: 17px;
   color: var(--muted);
@@ -494,12 +476,6 @@ main {
 .hero-scroll svg {
   color: var(--accent-text);
 }
-.hero-index {
-  right: 0;
-}
-.hero-index b {
-  color: var(--accent-text);
-}
 
 .section {
   padding-block: var(--section-space) 0;
@@ -509,7 +485,7 @@ main {
   align-items: end;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 24px;
+  margin-bottom: 64px;
 }
 .section-label {
   display: flex;
@@ -527,7 +503,7 @@ main {
   flex: none;
 }
 .section-head h2 {
-  margin-top: 10px;
+  margin-top: 20px;
   font-size: clamp(31px, 3.6vw, 49px);
   line-height: 1.16;
   font-weight: 850;
@@ -726,14 +702,14 @@ main {
 .detail-card h2 {
   font-size: 20px;
   font-weight: 800;
-  margin-top: 9px;
+  margin-top: 19px;
   letter-spacing: -0.04em;
   word-break: keep-all;
 }
 .detail-card p,
 .logo-spec p {
   color: var(--muted);
-  margin-top: 8px;
+  margin-top: 18px;
   font-size: 14px;
   line-height: 1.7;
   word-break: keep-all;
@@ -965,7 +941,7 @@ main {
   }
   .hero h1 {
     font-size: clamp(96px, 20vw, 142px);
-    margin: 17px 0 9px -5px;
+    margin: 27px 0 19px -5px;
   }
   .hero-kicker {
     font-size: 10px;
@@ -1006,14 +982,10 @@ main {
   .hero-art > .cube {
     width: 79%;
   }
-  .art-tag {
-    font-size: 8px;
-  }
   .art-orbit {
     width: 74%;
   }
-  .hero-scroll,
-  .hero-index {
+  .hero-scroll {
     bottom: 3px;
     font-size: 8px;
     gap: 5px;
@@ -1022,10 +994,10 @@ main {
     width: 12px;
   }
   .section-head {
-    margin-bottom: 18px;
+    margin-bottom: 48px;
   }
   .section-head h2 {
-    margin-top: 8px;
+    margin-top: 18px;
   }
   .section-label {
     font-size: 11px;
@@ -1248,7 +1220,7 @@ main {
 }
 .activity-preview .index-label {
   display: block;
-  margin-top: 16px;
+  margin-top: 26px;
 }
 .preview-arrow {
   position: absolute;
@@ -1619,7 +1591,7 @@ main {
   position: relative;
   align-content: start;
   min-height: 145px;
-  gap: 9px;
+  gap: 19px;
   padding: var(--space-3);
 }
 .milestones a:hover {
@@ -1866,7 +1838,7 @@ main {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  margin: 0 0 48px;
+  margin: 0 0 96px;
   padding: 0;
   list-style: none;
   text-align: center;
@@ -1876,7 +1848,7 @@ main {
   grid-template-rows: auto 30px auto;
   justify-items: center;
   align-items: center;
-  gap: 10px;
+  gap: 20px 10px;
   /* 가로줄은 점이 있는 가운데 행을 지나갑니다. */
   background: linear-gradient(var(--accent-line), var(--accent-line)) center / 100% 1px no-repeat;
 }
@@ -1906,7 +1878,7 @@ main {
   .year-line li {
     grid-template: auto / 14px 64px 1fr;
     justify-items: start;
-    padding-block: 12px;
+    padding-block: 22px;
     background: linear-gradient(var(--accent-line), var(--accent-line)) 6px 0 / 1px 100% no-repeat;
   }
   .year-line li::after {
