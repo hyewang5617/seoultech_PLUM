@@ -1,0 +1,51 @@
+# DORMANT TEMPLATE. GitHub does not load *.disabled as workflows.
+# Rename only AFTER explicit user approval and a review of the staged artifact.
+# Reference: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
+name: Publish approved PLUM showcase
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'After user approval, type publish-plum to publish publicly'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: plum-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && vars.PLUM_PAGES_APPROVED == 'true' && inputs.publish == 'publish-plum'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Validate and stage public files
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg
+          node scripts/check-game-media.mjs --require-all
+          node scripts/stage-pages.mjs "$RUNNER_TEMP/plum-site"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/plum-site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Deploy approved site
+        id: deployment
+        uses: actions/deploy-pages@v4
