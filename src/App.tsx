@@ -262,8 +262,7 @@ function Hero() {
               게임을 좋아하는 우리가 모여, {rotatingWords[0]}의 기회를 만들어요.
             </span>
             <span aria-hidden="true">
-              게임을 좋아하는 우리가 모여,
-              <br />
+              게임을 좋아하는 우리가 모여,{" "}
               <span className="pill-unit">
                 <KeywordPill words={rotatingWords} />의
               </span>{" "}
