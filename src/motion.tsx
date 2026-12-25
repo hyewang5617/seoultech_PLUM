@@ -30,9 +30,9 @@ export function useReveal(page: string) {
   }, [page]);
 }
 
-export function CountUp({ to }: { to: number }) {
+export function CountUp({ to, from = 0 }: { to: number; from?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [value, setValue] = useState(() => (reducedMotion() ? to : 0));
+  const [value, setValue] = useState(() => (reducedMotion() ? to : from));
   useEffect(() => {
     const element = ref.current;
     if (!element || reducedMotion()) return;
@@ -44,7 +44,7 @@ export function CountUp({ to }: { to: number }) {
         const start = performance.now();
         const tick = (now: number) => {
           const progress = Math.min(Math.max(now - start, 0) / 1200, 1);
-          setValue(Math.round(to * (1 - (1 - progress) ** 3)));
+          setValue(Math.round(from + (to - from) * (1 - (1 - progress) ** 3)));
           if (progress < 1) frame = requestAnimationFrame(tick);
         };
         frame = requestAnimationFrame(tick);
@@ -56,8 +56,8 @@ export function CountUp({ to }: { to: number }) {
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [to]);
-  // 보이지 않는 최종 숫자가 자리를 잡아 주어 올라가는 동안 너비가 흔들리지 않습니다.
+  }, [to, from]);
+  // 보이지 않는 최종 숫자가 자리를 잡아 주어 바뀌는 동안 너비가 흔들리지 않습니다.
   return (
     <span ref={ref} className="count-up">
       <span>{to}</span>

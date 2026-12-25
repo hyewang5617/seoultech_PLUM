@@ -735,7 +735,7 @@ function Intro() {
       <PageHero label="ABOUT PLUM" title="동아리 소개" description={shortIntro} />
       <div className="shell section four-grid" style={{ paddingBottom: "var(--section-space)" }}>
         {[
-          { label: "창립", value: <><CountUp to={2002} />년</> },
+          { label: "창립", value: <><CountUp from={new Date().getFullYear()} to={2002} />년</> },
           { label: "부원", value: <><CountUp to={85} />명</> },
           { label: "2026 PLUMJAM 출품작", value: <><CountUp to={games.length} />편</> },
           { label: "동아리방", value: "미래관 222호" },
