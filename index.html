@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0b0b0f" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="description" content="서울과학기술대학교 게임개발동아리 PLUM의 활동과 직접 만든 게임을 영상, GIF, 스크린샷으로 소개합니다." />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/png" href="%BASE_URL%plum-pixel.png" />
     <script>
       try {
-        if (localStorage.getItem("plum-theme") === "light") {
-          document.documentElement.dataset.theme = "light";
-          document.querySelector('meta[name="theme-color"]').content = "#ffffff";
+        if (localStorage.getItem("plum-theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+          document.querySelector('meta[name="theme-color"]').content = "#0b0b0f";
         }
       } catch {}
     </script>

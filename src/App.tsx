@@ -230,9 +230,6 @@ function Hero() {
     <section className="hero" aria-labelledby="hero-title">
       <div className="shell hero-inner">
         <div className="hero-content">
-          <div className="hero-kicker">
-            <span /> SEOULTECH <i /> GAME DEV CLUB
-          </div>
           <h1 id="hero-title">
             PLUM<span>.</span>
           </h1>
