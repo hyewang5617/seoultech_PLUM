@@ -445,23 +445,6 @@ main {
   left: 5%;
   bottom: 22%;
 }
-.art-tag {
-  position: absolute;
-  font: 600 10px/1 var(--font-display);
-  letter-spacing: 0.14em;
-  color: var(--muted);
-}
-.art-tag span {
-  color: var(--accent-text);
-}
-.art-top {
-  right: 8%;
-  top: 11%;
-}
-.art-bottom {
-  right: 17%;
-  bottom: 8%;
-}
 .pixel {
   position: absolute;
   left: var(--x);
@@ -475,8 +458,7 @@ main {
 .pixel:nth-of-type(3n) {
   background: var(--accent-text);
 }
-.hero-scroll,
-.hero-index {
+.hero-scroll {
   position: absolute;
   bottom: 17px;
   color: var(--muted);
@@ -492,12 +474,6 @@ main {
 }
 .hero-scroll:hover,
 .hero-scroll svg {
-  color: var(--accent-text);
-}
-.hero-index {
-  right: 0;
-}
-.hero-index b {
   color: var(--accent-text);
 }
 
@@ -1006,14 +982,10 @@ main {
   .hero-art > .cube {
     width: 79%;
   }
-  .art-tag {
-    font-size: 8px;
-  }
   .art-orbit {
     width: 74%;
   }
-  .hero-scroll,
-  .hero-index {
+  .hero-scroll {
     bottom: 3px;
     font-size: 8px;
     gap: 5px;

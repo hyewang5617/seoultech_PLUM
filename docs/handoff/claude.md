@@ -102,3 +102,7 @@
 ## 2026-12-25 홈 소개 문단 삭제
 - 한 일: 사용자 요청으로 홈의 소개 문단 삭제(동아리 소개 탭에는 유지). 일정 줄은 유지.
 - 바꾼 파일: `src/App.tsx`, `src/index.css`
+
+## 2026-12-25 히어로 작은 글자 삭제
+- 한 일: "FIG 01 / PLUM CUBE", "P / L / U / M", "SINCE 2002 / SEOUL, KR"와 관련 CSS 삭제. "SCROLL TO EXPLORE"는 유지. (브랜치 `claude/hero-labels`)
+- 바꾼 파일: `src/App.tsx`, `src/index.css`
