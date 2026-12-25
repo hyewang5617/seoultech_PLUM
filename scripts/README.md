@@ -27,7 +27,7 @@ node scripts/frames-to-video.mjs C:/capture C:/capture/play-timing.json C:/captu
 
 `check-game-media.mjs`는 썸네일 비율·해상도, WebP/MP4 인코딩, 오디오 제거, 영상 길이, 파일 크기, meta.json 참조를 확인한다. 없는 게임은 보류로 출력한다. `--require-all`이면 7개가 모두 있어야 통과한다.
 
-`stage-pages.mjs <새 출력 폴더>`는 공개 파일 목록만 복사한다. 로고는 AGENTS.md의 최적화 파일명만 포함하며 원본은 제외한다. 배포 설정은 `.github/PAGES.md`를 참고한다. 실제 활성화는 사용자 승인 후에만 한다.
+`npm run build` 후 `stage-pages.mjs <새 출력 폴더>`를 실행하면 `dist/`의 컴파일된 공개 파일만 복사한다. 현재 첨부 시안에서 사용하는 public 로고·파비콘 3개도 포함한다. 개발 소스와 docs/scripts는 제외한다. 배포 설정은 `.github/PAGES.md`를 참고한다. 실제 활성화는 사용자 승인 후에만 한다.
 
 ## 빌드 대응표
 

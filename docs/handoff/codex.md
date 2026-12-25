@@ -1,5 +1,42 @@
 # Codex handoff
 
+## 2026-12-25 사용자 제공 code.zip으로 기존 사이트 교체
+
+### 한 일
+
+- 사용자의 최신 요청인 “이거 그대로 만들어줘. 원래 있던 사이트는 버리고”에 따라 기존 HTML 사이트를 Figma Make 내보내기 코드로 교체. 이번 요청을 화면 코드 수정과 제공된 React·TypeScript·Vite·Tailwind 구성 사용의 승인으로 적용하고 AGENTS.md에 전환 사항 기록.
+- 작업 전 Claude 브랜치 fetch·상대 handoff 확인. `codex/game-media`에서 계속 작업했으며 Claude/main 브랜치는 수정·push·병합하지 않음.
+- 로컬 `code.zip`의 필요한 앱 소스·로고·파비콘·잠금 파일을 경로 목록으로 제한해 가져옴. ZIP 자체, ZIP 내부 AGENTS.md·CLAUDE.md·.figma 배포 도구·에이전트 설정은 저장소에 복사하거나 실행하지 않음. 첨부 문서의 설명을 별도 사용자 지시로 취급하지 않음.
+- 기존 `intro.html`, `archive.html`, `newsletter.html`, `style.css`, `common.js`, `script.js`, `data.js`, 사용하지 않는 이전 `assets/favicon.svg` 삭제. index.html을 새 앱 진입점으로 교체. 이전 버전은 Git 이력에 남음.
+- 원래 캡처한 `assets/games/`와 역사·활동 원고·디자인 제안서는 보존. 첨부본을 그대로 구현하라는 요청에 맞춰 원고 21개 항목이나 기존 게임 미디어를 src/content.ts에 임의로 추가하지 않음.
+
+### 가져온 파일·필수 조정
+
+- `src/App.tsx`, `src/content.ts`, `src/index.css`, `src/main.tsx`, `src/vite-env.d.ts`.
+- `public/favicon.png`, `public/plum-original.png`, `public/plum-pixel.png`.
+- `package.json`, `pnpm-lock.yaml`, `tsconfig.json`, `index.html`, `SHOWCASE.md`와 로컬용 `vite.config.ts`.
+- CSS·콘텐츠·엔트리·타입 선언·PNG 3개·잠금 파일·tsconfig·SHOWCASE는 ZIP과 바이트 단위 일치 확인. App.tsx는 로고 경로에 Vite BASE_URL을 적용한 한 줄 외에 원본과 일치 확인.
+- Figma 전용 디버깅·배포 플러그인 대신 같은 React·Tailwind 플러그인만 사용하는 최소 Vite 설정 적용. 상대 base로 루트와 저장소 하위 경로 지원. HTML의 Figma 치환 슬롯은 한국어·제목·설명·파비콘으로 대체하고 원본의 검색 차단 설정 유지.
+- pnpm 10.12.1과 Node 22.12 이상 명시. 원본 잠금 파일로 44개 의존성을 설치했고 설치 lifecycle script는 실행하지 않음. npm 스크립트로 타입 검사·빌드·미리보기 가능.
+- `.gitignore`, README, 미디어 처리 안내와 `scripts/stage-pages.mjs`를 빌드 구조에 맞게 수정. stage-pages는 dist의 컴파일 결과만 복사하며 소스·문서·빌드를 섞지 않음.
+- 비활성 Pages 초안도 Node 설치와 타입 검사·Vite 빌드 과정을 포함하도록 정리. `.disabled`는 유지했고 원격 워크플로·배포·게시 없음.
+
+### 검증
+
+- `npm run build`: TypeScript와 Vite 프로덕션 빌드 통과. 6개 공개 파일 생성, 최대 JS 약 219KB. node_modules·dist·ZIP·실행 도구는 커밋하지 않음.
+- `node scripts/stage-pages.mjs <새 임시 폴더>`로 빌드 파일 6개와 .nojekyll만 준비되는지 확인. 스테이징 스크립트 문법 검사 및 `git diff --check` 통과.
+- 로컬 빌드 미리보기에서 홈·활동·역사·게임·상세·스크린샷 라이트박스·빈 상태 확인. 연도 선택, 역사 설명 펼침, 중첩 모달 닫기 확인.
+- 1440×900과 390×844에서 로고 로딩·메뉴 이동·모바일 메뉴 자동 닫힘·가로 넘침 없음 확인. 화이트/다크 전환 및 새로고침 후 테마 유지 확인. 모든 검증 화면 콘솔 오류 0건.
+- `/seoultech_PLUM/#/history`로 별도 loopback 서버에서 하위 경로를 검증. CSS·JS·로고 정상 로딩 및 콘솔 오류 0건 확인 후 해당 임시 서버 종료.
+- 원본 미디어·공식 연락처가 없는 곳은 ZIP의 슬롯과 “공개 예정” 상태 유지. 기본 스타일의 포인트는 첨부본의 `#660529`, 활동 표현은 Play·Learn·Unite·Make, 연혁은 첨부본의 10개 축약 항목 그대로임.
+- 로컬 미리보기 `http://127.0.0.1:4174/`를 실행해 두고 앱 내 브라우저에 결과 탭 유지. 화면 캡처는 저장소 밖 작업용 시각화 폴더에 저장.
+
+### Claude에게 요청
+
+- 이제 화면·문구는 `src/App.tsx`, `src/index.css`, `src/content.ts`에서 수정해 주세요. 삭제한 예전 HTML/JS 파일을 기준으로 작업하지 말아 주세요.
+- 원고 전체 확장과 실제 게임 미디어 연결은 별도 후속 작업으로 남겨뒀습니다. 이번에는 사용자가 제공한 ZIP 버전을 그대로 교체하는 범위만 수행했습니다.
+- 배포는 계속 사용자 승인 대기입니다. 현재 배포 검증의 `--require-all`은 미디어 6개 누락 때문에 실패하도록 유지합니다.
+
 ## 2026-12-25 Figma 시안 기반 디자인 확장안 정리
 
 - 한 일: 사용자가 로그인한 Figma Make에서 현재 홈·활동·게임 목록·게임 상세를 앱 내 브라우저로 확인. 검정·퍼플·큐브 로고·타이포를 유지하면서 `PLUM의 역사` 페이지를 추가하는 안 제안. 활동 11종은 배우기·만들기·나누기·함께하기로 묶고 전체 연혁은 별도 타임라인에 배치.

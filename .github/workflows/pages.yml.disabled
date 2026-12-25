@@ -24,11 +24,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
       - name: Validate and stage public files
         run: |
           sudo apt-get update
           sudo apt-get install --yes ffmpeg
           node scripts/check-game-media.mjs --require-all
+          corepack pnpm@10.12.1 install --frozen-lockfile --ignore-scripts
+          npm run build
           node scripts/stage-pages.mjs "$RUNNER_TEMP/plum-site"
       - uses: actions/upload-pages-artifact@v4
         with:

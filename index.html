@@ -1,103 +1,24 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PLUM | 서울과학기술대학교 게임개발동아리</title>
-  <meta name="description" content="서울과학기술대학교 게임개발동아리 PLUM">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body data-page="home">
-  <div id="site-header"></div>
-  <main>
-    <section class="hero" id="home">
-      <canvas id="bg" aria-hidden="true"></canvas>
-      <div class="hero-inner">
-        <p class="eyebrow">SEOULTECH GAME DEVELOPMENT CLUB</p>
-        <h1>PLUM</h1>
-        <p class="sub">서울과학기술대학교 게임개발동아리</p>
-        <p class="lead"><em id="rot">게임 공유</em>, 그리고 함께 만드는 즐거움.<br>기획 · 프로그래밍 · 아트 · 사운드가 한 팀이 되어 게임을 만듭니다.</p>
-        <div class="hero-btns">
-          <a href="archive.html" class="btn primary">게임 아카이빙</a>
-          <a href="#cta" class="btn ghost">JOIN US</a>
-        </div>
-      </div>
-      <a href="#wish" class="scroll" aria-label="아래로">SCROLL</a>
-    </section>
-
-    <section class="section" id="wish">
-      <div class="wrap center">
-        <p class="tag">WHAT DO YOU WANT?</p>
-        <h2>무엇이 하고싶나요?</h2>
-      </div>
-      <div class="marquee"><div class="track" id="track"></div></div>
-      <div class="wrap center intro-line">
-        <h3>개발, 협업, 네트워킹</h3>
-        <p class="muted">창작의 모든 과정을 PLUM에서 경험하세요</p>
-      </div>
-    </section>
-
-    <section class="section alt" id="status">
-      <div class="wrap">
-        <p class="tag">CURRENT STATUS</p>
-        <h2>PLUM의 현재</h2>
-        <div class="grid cols3 status">
-          <div class="card"><b data-count="2002">0</b><p>우리들의 여정이<br>시작된 해</p></div>
-          <div class="card"><b data-count="85">0</b><p>지금 이 순간<br>함께하는 부원들</p></div>
-          <div class="card"><b data-count="7">0</b><p>2026 PLUMJAM<br>출품작</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="board">
-      <div class="wrap two">
-        <div>
-          <p class="tag">SCHEDULE</p>
-          <h2>다가오는 일정</h2>
-          <ul class="sched" id="schedList"></ul>
-        </div>
-        <div>
-          <p class="tag">NOTICE</p>
-          <h2>공지사항</h2>
-          <ul class="news" id="newsList"></ul>
-          <p class="right"><a href="newsletter.html" class="link">전체 보기 →</a></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section alt" id="latest">
-      <div class="wrap">
-        <p class="tag">GAME ARCHIVE</p>
-        <h2>최근 게임</h2>
-        <div class="grid cols3" id="latestGrid"></div>
-        <p class="center"><a href="archive.html" class="btn ghost">게임 아카이빙 더 보기</a></p>
-      </div>
-    </section>
-
-    <section class="recruit" id="cta">
-      <div class="wrap">
-        <p class="tag light">JOIN US</p>
-        <h2>PLUM의 여정을<br>함께해 주세요</h2>
-        <dl class="info">
-          <div><dt>모집 분야</dt><dd>기획 / 프로그래밍 / 아트 / 사운드</dd></div>
-          <div><dt>모집 기간</dt><dd>2027.02.23 – 03.13</dd></div>
-          <div><dt>동아리방</dt><dd>미래관 222호<br><small lang="en">Room 222, Mirae Hall, SeoulTech</small></dd></div>
-          <div><dt>문의</dt><dd>plum.seoultech@example.com</dd></div>
-        </dl>
-        <div class="hero-btns" style="justify-content:center">
-          <a href="#" class="btn light" data-ph="동아리 가입 폼">동아리 가입하기</a>
-          <a href="#" class="btn ghost" data-ph="운영진 지원 폼">운영진 지원하기</a>
-          <a href="#" class="btn ghost" data-ph="후원 안내">PLUM 후원하기</a>
-        </div>
-      </div>
-    </section>
-  </main>
-  <div id="site-footer"></div>
-  <script src="data.js"></script>
-  <script src="common.js"></script>
-  <script src="script.js"></script></body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0b0f" />
+    <meta name="description" content="서울과학기술대학교 게임개발동아리 PLUM의 활동과 직접 만든 게임을 영상, GIF, 스크린샷으로 소개합니다." />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/png" href="%BASE_URL%plum-pixel.png" />
+    <script>
+      try {
+        if (localStorage.getItem("plum-theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+          document.querySelector('meta[name="theme-color"]').content = "#ffffff";
+        }
+      } catch {}
+    </script>
+    <title>PLUM — 서울과학기술대학교 게임개발동아리</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

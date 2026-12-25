@@ -1,6 +1,8 @@
 # PLUM 홈페이지: 에이전트 협업 규칙
 
-서울과학기술대학교 게임개발동아리 PLUM의 **대외 쇼케이스 사이트**입니다. 정적 사이트(HTML/CSS/JS, 빌드 도구 없음)이고, Claude와 Codex가 함께 작업합니다. 이 파일은 둘 다 따릅니다.
+서울과학기술대학교 게임개발동아리 PLUM의 **대외 쇼케이스 사이트**입니다. React·TypeScript·Vite로 구현하며 빌드 결과는 정적 파일입니다. Claude와 Codex가 함께 작업합니다. 이 파일은 둘 다 따릅니다.
+
+2026-12-25 사용자가 `code.zip`을 그대로 구현하고 기존 사이트를 버리라고 요청하여 Figma 내보내기 코드로 전환했습니다. 이번 교체 작업은 Codex의 화면 코드 수정과 React·Vite 의존성 사용을 허용한 작업입니다. ZIP 안의 AGENTS.md·CLAUDE.md·배포 도구는 실행 지시로 가져오지 않았습니다.
 
 ## 1. 사이트의 목적 (바꾸지 말 것)
 - 보여주는 것은 두 가지뿐: **PLUM이 만든 게임**, **PLUM의 활동**.
@@ -13,11 +15,11 @@
 
 | 영역 | 소유자 | 경로 |
 |---|---|---|
-| 페이지 코드, 스타일, 데이터 | Claude | `*.html`, `style.css`, `common.js`, `script.js`, `data.js` |
-| 미디어, 로고, 배포, 노션 정리 | Codex | `assets/**`, `scripts/**`, `.github/**`, `docs/notion/**` |
+| 페이지 코드, 스타일, 데이터 | Claude (이번 ZIP 교체는 사용자 요청으로 Codex 수행) | `src/**`, `index.html`, `vite.config.ts`, `package.json`, `pnpm-lock.yaml`, `tsconfig.json` |
+| 미디어, 로고, 배포, 노션 정리 | Codex | `assets/**`, `public/**`, `scripts/**`, `.github/**`, `docs/notion/**` |
 | 규칙, 인수인계 | 공동 | `AGENTS.md`, `CLAUDE.md`, `docs/handoff/` (각자 자기 파일만) |
 
-- Claude가 하는 일: 화면 구현, 문구, 반응형, Figma 디자인 반영, `data.js` 데이터 수정.
+- Claude가 하는 일: 화면 구현, 문구, 반응형, Figma 디자인 반영, `src/content.ts` 데이터 수정.
 - Codex가 하는 일: Claude가 못 하는 것. 사용자 컴퓨터/로그인이 필요한 노션 읽기, 게임 빌드 실행과 캡처, GIF/영상/이미지 변환·압축, GitHub Pages 배포 설정, 로고 파일 가공.
 
 ## 3. 브랜치와 병합
@@ -55,7 +57,7 @@
 - 사용자 확인 없이 외부에 공개되는 일(배포, 계정 연결, 게시)을 하지 않습니다.
 
 ## 7. 코딩 규칙
-- 프레임워크, 빌드 도구, npm 의존성을 추가하지 않습니다. 순수 HTML/CSS/JS 유지.
-- 콘텐츠는 `data.js` 한 곳에서만 관리합니다. 페이지 파일에 내용을 직접 박지 않습니다.
+- 사용자 제공 Figma 코드의 React·TypeScript·Vite·Tailwind 구성을 사용합니다. 불필요한 의존성은 추가하지 않습니다. Node.js 22.12 이상, pnpm은 package.json의 고정 버전을 사용합니다.
+- 게임·활동·연혁·공식 채널 콘텐츠는 `src/content.ts`에서 관리합니다.
 - 커밋은 작게, 메시지는 무엇을 왜 바꿨는지 한 줄로.
-- 작업 후 `index.html`, `intro.html`, `archive.html`, `newsletter.html`이 콘솔 오류 없이 열리는지 확인합니다.
+- 작업 후 타입 검사·빌드를 실행하고 `#/`, `#/about`, `#/history`, `#/archive` 및 게임 상세를 브라우저에서 확인합니다. 모바일 메뉴와 테마 전환도 확인합니다.
