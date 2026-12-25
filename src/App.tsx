@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { activities, channels, eventLabel, games, heroPhrases, history, historyIntro, shortIntro, showcases } from "./content";
 import type { Game, MediaAsset } from "./content";
+import { CountUp, useReveal } from "./motion";
 
 type Theme = "dark" | "light";
 type IconName =
@@ -583,7 +584,10 @@ const activityPreview = [
 ] as const;
 
 function jumpToSection(id: string) {
-  document.getElementById(id)?.scrollIntoView({ block: "start" });
+  const target = document.getElementById(id);
+  // 이동 대상은 등장 효과를 빼야 밀려 있는 위치로 스크롤되지 않습니다.
+  target?.classList.remove("reveal");
+  target?.scrollIntoView({ block: "start" });
 }
 
 function Home() {
@@ -731,10 +735,11 @@ function Intro() {
       <PageHero label="ABOUT PLUM" title="동아리 소개" description={shortIntro} />
       <div className="shell section four-grid" style={{ paddingBottom: "var(--section-space)" }}>
         {[
-          ["창립", "2002년"],
-          ["부원", "85명"],
-          ["동아리방", "미래관 222호"],
-        ].map(([label, value]) => (
+          { label: "창립", value: <><CountUp to={2002} />년</> },
+          { label: "부원", value: <><CountUp to={85} />명</> },
+          { label: "2026 PLUMJAM 출품작", value: <><CountUp to={games.length} />편</> },
+          { label: "동아리방", value: "미래관 222호" },
+        ].map(({ label, value }) => (
           <div className="card detail-card" key={label}>
             <span className="index-label">{label}</span>
             <h2>{value}</h2>
@@ -1097,6 +1102,7 @@ export default function App() {
     window.addEventListener("hashchange", change);
     return () => window.removeEventListener("hashchange", change);
   }, []);
+  useReveal(page);
   useEffect(() => {
     const titles = {
       home: "서울과학기술대학교 게임개발동아리",
