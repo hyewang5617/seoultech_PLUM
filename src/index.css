@@ -485,7 +485,7 @@ main {
   align-items: end;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 34px;
+  margin-bottom: 64px;
 }
 .section-label {
   display: flex;
@@ -994,7 +994,7 @@ main {
     width: 12px;
   }
   .section-head {
-    margin-bottom: 28px;
+    margin-bottom: 48px;
   }
   .section-head h2 {
     margin-top: 18px;
@@ -1838,7 +1838,7 @@ main {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  margin: 0 0 58px;
+  margin: 0 0 96px;
   padding: 0;
   list-style: none;
   text-align: center;
