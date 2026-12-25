@@ -174,17 +174,6 @@ function Header({
                 {title}
               </a>
             ))}
-            <a
-              className="button button-primary nav-join"
-              href="#contact"
-              onClick={(event) => {
-                event.preventDefault();
-                setOpen(false);
-                document.getElementById("contact")?.focus();
-              }}
-            >
-              문의하기 <Icon name="diagonal" size={15} />
-            </a>
           </nav>
           <button type="button" className="icon-button theme-toggle" onClick={onThemeChange}>
             <Icon name={theme === "dark" ? "sun" : "moon"} size={17} />
@@ -267,14 +256,6 @@ function Hero() {
           </h1>
           <p className="hero-subtitle">서울과학기술대학교 게임개발동아리</p>
           <p className="hero-description">{shortIntro}</p>
-          <div className="hero-actions">
-            <Button href="#/archive" icon="arrow">
-              만든 게임 보기
-            </Button>
-            <Button href="#/about" variant="ghost" icon="diagonal">
-              활동 보기
-            </Button>
-          </div>
         </div>
         <div className="hero-art">
           <div className="art-orbit orbit-one" />
