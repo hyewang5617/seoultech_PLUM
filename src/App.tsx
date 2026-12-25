@@ -671,7 +671,7 @@ function Home() {
         </div>
       </section>
       <section className="shell section home-history">
-        <SectionHead label="03 / SINCE 2002" title="2002년부터 이어온 PLUM">
+        <SectionHead label="03 / SINCE 2002" title="PLUM의 역사">
           <Button href="#/history" variant="ghost" icon="arrow">
             PLUM의 역사 보기
           </Button>
