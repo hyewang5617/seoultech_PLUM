@@ -411,7 +411,7 @@ function AwardBadge({ rank }: { rank?: Game["award"] }) {
   return rank ? <Badge accent>{rank}등</Badge> : null;
 }
 
-type MediaMode = "cover" | "feature" | "detail" | "still";
+type MediaMode = "cover" | "detail" | "still";
 function Media({
   asset,
   colors,
@@ -436,8 +436,8 @@ function Media({
     query.addEventListener("change", change);
     return () => query.removeEventListener("change", change);
   }, []);
-  const animated = mode === "feature" || mode === "detail" || (mode === "cover" && hovered);
-  const video = asset?.kind === "video" && (mode === "detail" || (mode === "feature" && motion));
+  const animated = mode === "detail" || (mode === "cover" && hovered);
+  const video = asset?.kind === "video" && mode === "detail";
   const image =
     asset && !video
       ? asset.kind === "image" || (asset.kind === "gif" && animated && motion)
@@ -471,7 +471,7 @@ function Media({
           src={asset?.src}
           poster={asset?.poster}
           className="media-file"
-          autoPlay={mode === "feature" || motion}
+          autoPlay={motion}
           muted
           loop
           playsInline
@@ -499,111 +499,41 @@ const ranked = games.filter((game) => game.award).sort((a, b) => a.award! - b.aw
 const mediaLabel = "게임 미디어 준비 중";
 const gameHref = (game: Game) => `#/archive/${game.id}`;
 
-function FeatureSlider({ entries }: { entries: Game[] }) {
-  const [index, setIndex] = useState(0);
+// 예전 사이트의 흐르는 박스: 같은 목록을 4벌 이어 붙이고 한 벌만큼 밀면 끊김 없이 반복됩니다.
+function GameMarquee({ entries }: { entries: Game[] }) {
   const [paused, setPaused] = useState(false);
-  const [interacting, setInteracting] = useState(false);
-  const swipe = useRef<[number, number] | null>(null);
-  const count = entries.length;
-  const move = (direction: number) => setIndex((current) => (current + direction + count) % count);
-  useEffect(() => {
-    if (
-      paused ||
-      interacting ||
-      count < 2 ||
-      matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
-    const timer = window.setInterval(() => setIndex((current) => (current + 1) % count), 6500);
-    return () => window.clearInterval(timer);
-  }, [count, paused, interacting, index]);
-  const game = entries[index];
-  if (!game) return null;
   return (
-    <div
-      className="feature"
-      aria-roledescription="캐러셀"
-      aria-label="대표 게임"
-      onFocusCapture={() => setInteracting(true)}
-      onBlurCapture={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setInteracting(false);
-      }}
-    >
-      <div
-        className="feature-screen card"
-        onTouchStart={(e) => {
-          swipe.current = [e.touches[0].clientX, e.touches[0].clientY];
-        }}
-        onTouchEnd={(e) => {
-          if (!swipe.current) return;
-          const dx = e.changedTouches[0].clientX - swipe.current[0];
-          const dy = e.changedTouches[0].clientY - swipe.current[1];
-          if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1);
-          swipe.current = null;
-        }}
-      >
-        <Media
-          key={game.id}
-          mode={paused ? "still" : "feature"}
-          asset={game.cover}
-          colors={game.colors}
-          label={mediaLabel}
-          code={`FEATURE / 0${index + 1}`}
-        />
-        <div className="feature-caption">
-          <div>
-            <div className="game-badges">
-              <Badge>{eventLabel(game.eventId)}</Badge>
-              <AwardBadge rank={game.award} />
-            </div>
-            <h3>
-              <a href={gameHref(game)} aria-label={`${game.title} 상세 보기`}>
-                {game.title}
+    <>
+      <div className={`marquee${paused ? " marquee-paused" : ""}`}>
+        <div className="marquee-track">
+          {[0, 1, 2, 3].flatMap((copy) =>
+            entries.map((game) => (
+              <a
+                key={`${copy}-${game.id}`}
+                href={gameHref(game)}
+                className="card marquee-card"
+                aria-hidden={copy > 0 || undefined}
+                tabIndex={copy > 0 ? -1 : undefined}
+              >
+                <Media asset={game.cover} colors={game.colors} label="" code="" />
+                <div className="marquee-caption">
+                  <div className="game-badges">
+                    <Badge>{eventLabel(game.eventId)}</Badge>
+                    <AwardBadge rank={game.award} />
+                  </div>
+                  <h3>{game.title}</h3>
+                </div>
               </a>
-            </h3>
-          </div>
-        </div>
-        <div className="feature-arrows">
-          <button
-            type="button"
-            className="icon-button"
-            aria-label="이전 대표 게임"
-            onClick={() => move(-1)}
-          >
-            <Icon name="left" />
-          </button>
-          <button
-            type="button"
-            className="icon-button"
-            aria-label="다음 대표 게임"
-            onClick={() => move(1)}
-          >
-            <Icon name="right" />
-          </button>
+            )),
+          )}
         </div>
       </div>
-      <div className="feature-controls">
-        <span className="index-label">
-          0{index + 1} / 0{count}
-        </span>
-        <div className="feature-dots">
-          {entries.map((item, i) => (
-            <button
-              key={item.id}
-              type="button"
-              aria-label={item.title}
-              aria-pressed={i === index}
-              onClick={() => setIndex(i)}
-            >
-              <span />
-            </button>
-          ))}
-        </div>
+      <div className="shell marquee-controls">
         <button type="button" className="feature-pause" onClick={() => setPaused(!paused)}>
-          {paused ? "자동 전환 켜기" : "일시정지"}
+          {paused ? "자동 이동 켜기" : "일시정지"}
         </button>
       </div>
-    </div>
+    </>
   );
 }
 
@@ -642,9 +572,11 @@ function Home() {
   return (
     <>
       <Hero />
-      <section id="highlights" className="shell section">
-        <SectionHead label="01 / FEATURED GAMES" title="대표 게임" />
-        <FeatureSlider entries={ranked} />
+      <section id="highlights" className="section">
+        <div className="shell">
+          <SectionHead label="01 / FEATURED GAMES" title="대표 게임" />
+        </div>
+        <GameMarquee entries={ranked} />
       </section>
       <section className="shell section">
         <SectionHead label="02 / ACTIVITIES" title="PLUM 활동">
