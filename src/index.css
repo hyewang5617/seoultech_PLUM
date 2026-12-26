@@ -1901,10 +1901,9 @@ main {
   overflow-x: clip;
 }
 .zig {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
   align-items: center;
-  gap: 32px;
+  gap: clamp(10px, 1.4vw, 20px);
   min-height: 42vh;
 }
 .zig.reveal {
@@ -1921,9 +1920,10 @@ main {
   opacity: 0.3;
 }
 .zig-text {
+  max-width: 440px;
   display: grid;
   gap: 12px;
-  padding-left: clamp(16px, 3vw, 40px);
+  padding-left: clamp(12px, 1.4vw, 20px);
   border-left: 4px solid var(--accent-text);
   font-size: clamp(12px, 1.2vw, 15px);
   line-height: 1.7;
@@ -1932,9 +1932,15 @@ main {
 .zig-text strong {
   font-size: clamp(17px, 1.95vw, 25.5px);
 }
-.zig:nth-child(even) .zig-word {
-  order: 2;
-  justify-self: end;
+/* Learn·Make는 오른쪽 정렬: 설명 → 막대 → 영어 순서 */
+.zig:nth-child(even) {
+  flex-direction: row-reverse;
+}
+.zig:nth-child(even) .zig-text {
+  padding: 0 clamp(12px, 1.4vw, 20px) 0 0;
+  border-left: 0;
+  border-right: 4px solid var(--accent-text);
+  text-align: right;
 }
 .zig-word,
 .zig-text {
@@ -1974,12 +1980,16 @@ main {
 /* 가운데만 남기고 가장자리를 바탕색으로 완전히 녹여 경계가 보이지 않게 합니다. */
 .story img {
   place-self: center;
-  /* 가장자리의 검은 여백은 마스크가 80%에서 지워, 보이는 폭은 화면의 약 절반입니다. */
+  /* 마스크로 가장자리가 지워져 보이는 폭은 화면의 약 절반입니다. */
   width: 60%;
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  mask-image: radial-gradient(closest-side, #000 25%, transparent 80%);
+  /* 위아래는 강하게, 좌우는 가장자리만 부드럽게 지웁니다. */
+  mask-image:
+    linear-gradient(to right, transparent 9%, #000 32%, #000 68%, transparent 91%),
+    linear-gradient(to bottom, transparent 6%, #000 40%, #000 60%, transparent 94%);
+  mask-composite: intersect;
   opacity: 0;
   transition: opacity 0.8s;
 }
