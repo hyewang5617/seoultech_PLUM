@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import { activities, channels, communities, eventLabel, games, history, historyIntro, joinHref, rotatingWords, yearPlan, shortIntro, showcases } from "./content";
+import { activities, channels, communities, eventLabel, games, history, historyIntro, joinHref, rotatingWords, yearPlan, storyShots, storyTexts, shortIntro, showcases } from "./content";
 import type { Game, MediaAsset } from "./content";
 import { useReveal } from "./motion";
 
@@ -407,7 +407,6 @@ function Footer({ hideContact = false }: { hideContact?: boolean }) {
               </a>
               <div>
                 <strong>서울과학기술대학교 게임개발동아리</strong>
-                <p>함께 만드는 게임, 함께 성장하는 우리.</p>
               </div>
             </div>
             <ChannelLinks />
@@ -511,67 +510,29 @@ const ranked = games.filter((game) => game.award).sort((a, b) => a.award! - b.aw
 const mediaLabel = "게임 미디어 준비 중";
 const gameHref = (game: Game) => `#/archive/${game.id}`;
 
-// 예전 사이트의 흐르는 박스: 같은 목록을 4벌 이어 붙이고 한 벌만큼 밀면 끊김 없이 반복됩니다.
-function GameMarquee({ entries }: { entries: Game[] }) {
-  const [paused, setPaused] = useState(false);
-  return (
-    <>
-      <div className={`marquee${paused ? " marquee-paused" : ""}`}>
-        <div className="marquee-track">
-          {[0, 1, 2, 3].flatMap((copy) =>
-            entries.map((game) => (
-              <a
-                key={`${copy}-${game.id}`}
-                href={gameHref(game)}
-                className="card marquee-card"
-                aria-hidden={copy > 0 || undefined}
-                tabIndex={copy > 0 ? -1 : undefined}
-              >
-                <Media asset={game.cover} colors={game.colors} label="" code="" />
-                <div className="marquee-caption">
-                  <div className="game-badges">
-                    <Badge>{eventLabel(game.eventId)}</Badge>
-                    <AwardBadge rank={game.award} />
-                  </div>
-                  <h3>{game.title}</h3>
-                </div>
-              </a>
-            )),
-          )}
-        </div>
-      </div>
-      <div className="shell marquee-controls">
-        <button type="button" className="feature-pause" onClick={() => setPaused(!paused)}>
-          {paused ? "자동 이동 켜기" : "일시정지"}
-        </button>
-      </div>
-    </>
-  );
-}
-
 const activityPreview = [
   {
     title: "Play",
     label: "즐기기",
-    description: "게임을 즐기고, 어떤 경험이 재미를 만드는지 함께 이야기합니다.",
+    description: "게임을 즐기고,\n어떤 경험이 재미를 만드는지 함께 이야기합니다.",
     activityId: "share",
   },
   {
     title: "Learn",
     label: "배우기",
-    description: "프로그래밍과 게임 엔진을 함께 공부하고, 선배들의 제작 경험에서 배웁니다.",
+    description: "프로그래밍과 게임 엔진을 함께 공부하고,\n선배들의 제작 경험을 통해 함께 배웁니다.",
     activityId: "learn",
   },
   {
     title: "Unite",
     label: "함께하기",
-    description: "모임과 교류를 통해 서로를 알아가고, 함께 게임을 만들 동료를 만납니다.",
+    description: "모임과 교류를 통해 서로를 알아가고,\n함께 게임을 만들 동료를 만납니다.",
     activityId: "connect",
   },
   {
     title: "Make",
     label: "만들기",
-    description: "팀 프로젝트와 PLUMJAM에서 아이디어를 실제 게임으로 만듭니다.",
+    description: "팀 프로젝트와 PLUMJAM에서\n아이디어를 실제 게임으로 만듭니다.",
     activityId: "make",
   },
 ] as const;
@@ -588,7 +549,7 @@ function JoinSection() {
   const items = [{ label: "가입 신청", href: joinHref }, ...channels.slice(0, 2)];
   return (
     <section className="shell section home-history" id="contact" aria-label="가입·문의" tabIndex={-1}>
-      <SectionHead label="04 / JOIN US" title="가입·문의" />
+      <SectionHead label="03 / JOIN US" title="가입·문의" />
       <div className="four-grid">
         {items.map(({ label, href }) => {
           const body = (
@@ -656,18 +617,74 @@ function KeywordPill({ words }: { words: string[] }) {
   );
 }
 
+// 처음에는 스크롤이 게임 화면을 넘기고, 문장이 나오기 시작하면 배경은 스스로 돌아갑니다.
+function PhotoStory() {
+  const ref = useRef<HTMLElement>(null);
+  const [step, setStep] = useState(0); // 0은 문장 없음, 1부터 storyTexts 순서
+  const [shot, setShot] = useState(0);
+  useEffect(() => {
+    const update = () => {
+      const box = ref.current!.getBoundingClientRect();
+      const progress = Math.min(Math.max(-box.top / (box.height - window.innerHeight), 0), 1);
+      const at = progress * (storyTexts.length + 1);
+      setStep(Math.min(Math.floor(at), storyTexts.length));
+      if (at < 1) setShot(Math.floor(at * storyShots.length));
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  useEffect(() => {
+    // 모션 줄이기를 켠 방문자에게는 자동으로 넘기지 않습니다.
+    if (step === 0 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(
+      () => setShot((current) => (current + 1) % storyShots.length),
+      2500,
+    );
+    return () => window.clearInterval(timer);
+  }, [step]);
+  return (
+    <section
+      ref={ref}
+      className="story"
+      style={{ height: `${(storyTexts.length + 1) * 100}vh` }}
+      aria-label="PLUM이 만든 게임 화면"
+    >
+      <div className="story-stage">
+        {storyShots.map((src, i) => (
+          <img key={src} src={src} alt="" className={i === shot ? "on" : undefined} />
+        ))}
+        {storyTexts.map((text, i) => (
+          <p key={text} className={i + 1 === step ? "on" : i + 1 < step ? "past" : undefined}>
+            {text}
+          </p>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Home() {
   return (
     <>
       <Hero />
-      <section id="highlights" className="section">
-        <div className="shell">
-          <SectionHead label="01 / FEATURED GAMES" title="대표 게임" />
-        </div>
-        <GameMarquee entries={ranked} />
+      <section id="highlights" className="shell section zigzag" aria-label="PLUM이 하는 일">
+        {activityPreview.map(({ title, label, description, activityId }) => (
+          <a className="zig" key={title} href={`#/about/${activityId}`}>
+            <span className="zig-word">
+              <b>{title[0]}</b>
+              <span>{title.slice(1)}</span>
+            </span>
+            <span className="zig-text">
+              <strong>{label}</strong>
+              <span>{description}</span>
+            </span>
+          </a>
+        ))}
       </section>
+      <PhotoStory />
       <section className="shell section">
-        <SectionHead label="02 / ACTIVITIES" title="PLUM 활동">
+        <SectionHead label="01 / ACTIVITIES" title="PLUM 활동">
           <Button href="#/about" variant="ghost" icon="arrow">
             활동 전체 보기
           </Button>
@@ -680,26 +697,9 @@ function Home() {
             </li>
           ))}
         </ol>
-        <div className="four-grid activity-preview">
-          {activityPreview.map(({ title, label, description, activityId }, i) => (
-            <a className="card detail-card" key={title} href={`#/about/${activityId}`}>
-              <span className="face-letter" aria-hidden="true">
-                {title[0]}
-              </span>
-              <span className="index-label">
-                0{i + 1} / {label}
-              </span>
-              <h3>{title}</h3>
-              <p>{description}</p>
-              <span className="preview-arrow">
-                <Icon name="diagonal" size={16} />
-              </span>
-            </a>
-          ))}
-        </div>
       </section>
       <section className="shell section home-history">
-        <SectionHead label="03 / SINCE 2002" title="PLUM의 역사">
+        <SectionHead label="02 / SINCE 2002" title="PLUM의 역사">
           <Button href="#/history" variant="ghost" icon="arrow">
             PLUM의 역사 보기
           </Button>
