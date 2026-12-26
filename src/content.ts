@@ -6,7 +6,7 @@ import shot5 from "../assets/games/last-commute-of-humanity/shot-5.webp";
 
 // 홈 배경으로 돌아가는 게임 화면과, 그 위에 차례로 나오는 문장. 줄을 더하면 늘어납니다.
 export const storyShots = [shot1, shot2, shot3, shot4, shot5];
-export const storyTexts = ["재미있는 게임을 만들고 즐기고", "또 무엇을 할 수 있을까요?"];
+export const storyTexts = ["혼자 품었던 상상,", "함께라면 어디까지 만들어볼 수 있을까요?"];
 
 export type MediaAsset = {
   kind: "video" | "gif" | "image";
