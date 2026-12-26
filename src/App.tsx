@@ -677,7 +677,10 @@ function Home() {
       <section id="highlights" className="shell section zigzag" aria-label="PLUM이 하는 일">
         {activityPreview.map(({ title, label, description, activityId }) => (
           <a className="zig" key={title} href={`#/about/${activityId}`}>
-            <span className="zig-word">{title}</span>
+            <span className="zig-word">
+              <b>{title[0]}</b>
+              <span>{title.slice(1)}</span>
+            </span>
             <span className="zig-text">
               <strong>{label}</strong>
               <span>{description}</span>
