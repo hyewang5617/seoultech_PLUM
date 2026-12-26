@@ -2025,17 +2025,6 @@ main {
 .story p.past {
   translate: 0 -40px;
 }
-.story-pause {
-  z-index: 2;
-  place-self: end;
-  margin: 0 20px 20px 0;
-  padding: 8px 14px;
-  border: 1px solid var(--muted);
-  border-radius: 8px;
-  color: var(--muted);
-  background: transparent;
-  font-size: 12px;
-}
 @media (prefers-reduced-motion: reduce) {
   .zig-word,
   .zig-text,

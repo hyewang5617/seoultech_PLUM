@@ -407,7 +407,6 @@ function Footer({ hideContact = false }: { hideContact?: boolean }) {
               </a>
               <div>
                 <strong>서울과학기술대학교 게임개발동아리</strong>
-                <p>함께 만드는 게임, 함께 성장하는 우리.</p>
               </div>
             </div>
             <ChannelLinks />
@@ -623,7 +622,6 @@ function PhotoStory() {
   const ref = useRef<HTMLElement>(null);
   const [step, setStep] = useState(0); // 0은 문장 없음, 1부터 storyTexts 순서
   const [shot, setShot] = useState(0);
-  const [paused, setPaused] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
   useEffect(() => {
     const update = () => {
       const box = ref.current!.getBoundingClientRect();
@@ -637,13 +635,14 @@ function PhotoStory() {
     return () => window.removeEventListener("scroll", update);
   }, []);
   useEffect(() => {
-    if (step === 0 || paused) return;
+    // 모션 줄이기를 켠 방문자에게는 자동으로 넘기지 않습니다.
+    if (step === 0 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(
       () => setShot((current) => (current + 1) % storyShots.length),
       2500,
     );
     return () => window.clearInterval(timer);
-  }, [step, paused]);
+  }, [step]);
   return (
     <section
       ref={ref}
@@ -660,11 +659,6 @@ function PhotoStory() {
             {text}
           </p>
         ))}
-        {step > 0 && (
-          <button type="button" className="story-pause" onClick={() => setPaused(!paused)}>
-            {paused ? "배경 자동 전환 켜기" : "배경 멈추기"}
-          </button>
-        )}
       </div>
     </section>
   );
