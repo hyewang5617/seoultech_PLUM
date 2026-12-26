@@ -1,11 +1,12 @@
-import storyTitle from "../assets/games/last-commute-of-humanity/shot-1.webp";
-import storyBattle from "../assets/games/last-commute-of-humanity/shot-5.webp";
+import shot1 from "../assets/games/last-commute-of-humanity/shot-1.webp";
+import shot2 from "../assets/games/last-commute-of-humanity/shot-2.webp";
+import shot3 from "../assets/games/last-commute-of-humanity/shot-3.webp";
+import shot4 from "../assets/games/last-commute-of-humanity/shot-4.webp";
+import shot5 from "../assets/games/last-commute-of-humanity/shot-5.webp";
 
-// 홈에서 스크롤하면 한 장씩 바뀌는 게임 화면. 줄을 더하면 장면이 늘어납니다.
-export const storySlides = [
-  { src: storyTitle, alt: "인간의 마지막 출근 시작 화면", text: "재미있는 게임을 만들고 즐기고" },
-  { src: storyBattle, alt: "인간의 마지막 출근 전투 화면", text: "또 무엇을 할 수 있을까요?" },
-];
+// 홈 배경으로 돌아가는 게임 화면과, 그 위에 차례로 나오는 문장. 줄을 더하면 늘어납니다.
+export const storyShots = [shot1, shot2, shot3, shot4, shot5];
+export const storyTexts = ["재미있는 게임을 만들고 즐기고", "또 무엇을 할 수 있을까요?"];
 
 export type MediaAsset = {
   kind: "video" | "gif" | "image";

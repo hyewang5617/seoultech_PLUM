@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import { activities, channels, communities, eventLabel, games, history, historyIntro, joinHref, rotatingWords, yearPlan, storySlides, shortIntro, showcases } from "./content";
+import { activities, channels, communities, eventLabel, games, history, historyIntro, joinHref, rotatingWords, yearPlan, storyShots, storyTexts, shortIntro, showcases } from "./content";
 import type { Game, MediaAsset } from "./content";
 import { useReveal } from "./motion";
 
@@ -618,35 +618,53 @@ function KeywordPill({ words }: { words: string[] }) {
   );
 }
 
-// 스크롤 위치에 따라 게임 화면과 문장이 한 장씩 바뀝니다.
+// 처음에는 스크롤이 게임 화면을 넘기고, 문장이 나오기 시작하면 배경은 스스로 돌아갑니다.
 function PhotoStory() {
   const ref = useRef<HTMLElement>(null);
-  const [index, setIndex] = useState(0);
+  const [step, setStep] = useState(0); // 0은 문장 없음, 1부터 storyTexts 순서
+  const [shot, setShot] = useState(0);
+  const [paused, setPaused] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
   useEffect(() => {
     const update = () => {
       const box = ref.current!.getBoundingClientRect();
-      const progress = -box.top / (box.height - window.innerHeight);
-      const next = Math.floor(progress * storySlides.length);
-      setIndex(Math.min(Math.max(next, 0), storySlides.length - 1));
+      const progress = Math.min(Math.max(-box.top / (box.height - window.innerHeight), 0), 1);
+      const at = progress * (storyTexts.length + 1);
+      setStep(Math.min(Math.floor(at), storyTexts.length));
+      if (at < 1) setShot(Math.floor(at * storyShots.length));
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, []);
+  useEffect(() => {
+    if (step === 0 || paused) return;
+    const timer = window.setInterval(
+      () => setShot((current) => (current + 1) % storyShots.length),
+      2500,
+    );
+    return () => window.clearInterval(timer);
+  }, [step, paused]);
   return (
     <section
       ref={ref}
       className="story"
-      style={{ height: `${storySlides.length * 100}vh` }}
+      style={{ height: `${(storyTexts.length + 1) * 100}vh` }}
       aria-label="PLUM이 만든 게임 화면"
     >
       <div className="story-stage">
-        {storySlides.map(({ src, alt, text }, i) => (
-          <figure key={src} className={i === index ? "on" : undefined}>
-            <img src={src} alt={alt} width={960} height={600} loading="lazy" />
-            <figcaption>{text}</figcaption>
-          </figure>
+        {storyShots.map((src, i) => (
+          <img key={src} src={src} alt="" className={i === shot ? "on" : undefined} />
         ))}
+        {storyTexts.map((text, i) => (
+          <p key={text} className={i + 1 === step ? "on" : i + 1 < step ? "past" : undefined}>
+            {text}
+          </p>
+        ))}
+        {step > 0 && (
+          <button type="button" className="story-pause" onClick={() => setPaused(!paused)}>
+            {paused ? "배경 자동 전환 켜기" : "배경 멈추기"}
+          </button>
+        )}
       </div>
     </section>
   );

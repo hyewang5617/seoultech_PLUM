@@ -153,3 +153,7 @@
 - 한 일: 대표 게임(흐르는 상자)과 활동 카드 4개 삭제. 히어로 아래에 Play·Learn·Unite·Make 좌우 교차 등장, 이어서 스크롤하면 바뀌는 게임 화면 2장(`content.ts`의 `storySlides`), 그 뒤 PLUM 활동·역사·가입문의. 섹션 번호 01~03으로 정리. 브랜치 `claude/home-story`.
 - Codex에게: 게임 화면은 `assets/games/last-commute-of-humanity/`만 있어 그것을 사용함. 다른 게임의 화면이 필요함.
 - 바꾼 파일: `src/App.tsx`, `src/content.ts`, `src/index.css`, `src/motion.tsx`
+
+## 2026-12-26 게임 화면을 배경으로
+- 한 일: 사진 장면을 전체 화면 배경으로 변경. 처음엔 스크롤이 화면을 넘기고, 문장이 나오면 2.5초마다 자동 전환(멈춤 버튼, 모션 줄이기면 정지 상태로 시작). 문장은 스크롤로 전환. 화면 5장(`storyShots`), 문장 `storyTexts`.
+- 바꾼 파일: `src/App.tsx`, `src/content.ts`, `src/index.css`
