@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import { activities, channels, communities, eventLabel, games, history, historyIntro, joinHref, rotatingWords, yearPlan, shortIntro, showcases } from "./content";
+import { activities, channels, communities, eventLabel, games, history, historyIntro, joinHref, rotatingWords, yearPlan, storySlides, shortIntro, showcases } from "./content";
 import type { Game, MediaAsset } from "./content";
 import { useReveal } from "./motion";
 
@@ -511,44 +511,6 @@ const ranked = games.filter((game) => game.award).sort((a, b) => a.award! - b.aw
 const mediaLabel = "게임 미디어 준비 중";
 const gameHref = (game: Game) => `#/archive/${game.id}`;
 
-// 예전 사이트의 흐르는 박스: 같은 목록을 4벌 이어 붙이고 한 벌만큼 밀면 끊김 없이 반복됩니다.
-function GameMarquee({ entries }: { entries: Game[] }) {
-  const [paused, setPaused] = useState(false);
-  return (
-    <>
-      <div className={`marquee${paused ? " marquee-paused" : ""}`}>
-        <div className="marquee-track">
-          {[0, 1, 2, 3].flatMap((copy) =>
-            entries.map((game) => (
-              <a
-                key={`${copy}-${game.id}`}
-                href={gameHref(game)}
-                className="card marquee-card"
-                aria-hidden={copy > 0 || undefined}
-                tabIndex={copy > 0 ? -1 : undefined}
-              >
-                <Media asset={game.cover} colors={game.colors} label="" code="" />
-                <div className="marquee-caption">
-                  <div className="game-badges">
-                    <Badge>{eventLabel(game.eventId)}</Badge>
-                    <AwardBadge rank={game.award} />
-                  </div>
-                  <h3>{game.title}</h3>
-                </div>
-              </a>
-            )),
-          )}
-        </div>
-      </div>
-      <div className="shell marquee-controls">
-        <button type="button" className="feature-pause" onClick={() => setPaused(!paused)}>
-          {paused ? "자동 이동 켜기" : "일시정지"}
-        </button>
-      </div>
-    </>
-  );
-}
-
 const activityPreview = [
   {
     title: "Play",
@@ -588,7 +550,7 @@ function JoinSection() {
   const items = [{ label: "가입 신청", href: joinHref }, ...channels.slice(0, 2)];
   return (
     <section className="shell section home-history" id="contact" aria-label="가입·문의" tabIndex={-1}>
-      <SectionHead label="04 / JOIN US" title="가입·문의" />
+      <SectionHead label="03 / JOIN US" title="가입·문의" />
       <div className="four-grid">
         {items.map(({ label, href }) => {
           const body = (
@@ -656,18 +618,58 @@ function KeywordPill({ words }: { words: string[] }) {
   );
 }
 
+// 스크롤 위치에 따라 게임 화면과 문장이 한 장씩 바뀝니다.
+function PhotoStory() {
+  const ref = useRef<HTMLElement>(null);
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    const update = () => {
+      const box = ref.current!.getBoundingClientRect();
+      const progress = -box.top / (box.height - window.innerHeight);
+      const next = Math.floor(progress * storySlides.length);
+      setIndex(Math.min(Math.max(next, 0), storySlides.length - 1));
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  return (
+    <section
+      ref={ref}
+      className="story"
+      style={{ height: `${storySlides.length * 100}vh` }}
+      aria-label="PLUM이 만든 게임 화면"
+    >
+      <div className="story-stage">
+        {storySlides.map(({ src, alt, text }, i) => (
+          <figure key={src} className={i === index ? "on" : undefined}>
+            <img src={src} alt={alt} width={960} height={600} loading="lazy" />
+            <figcaption>{text}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Home() {
   return (
     <>
       <Hero />
-      <section id="highlights" className="section">
-        <div className="shell">
-          <SectionHead label="01 / FEATURED GAMES" title="대표 게임" />
-        </div>
-        <GameMarquee entries={ranked} />
+      <section id="highlights" className="shell section zigzag" aria-label="PLUM이 하는 일">
+        {activityPreview.map(({ title, label, description, activityId }) => (
+          <a className="zig" key={title} href={`#/about/${activityId}`}>
+            <span className="zig-word">{title}</span>
+            <span className="zig-text">
+              <strong>{label}</strong>
+              <span>{description}</span>
+            </span>
+          </a>
+        ))}
       </section>
+      <PhotoStory />
       <section className="shell section">
-        <SectionHead label="02 / ACTIVITIES" title="PLUM 활동">
+        <SectionHead label="01 / ACTIVITIES" title="PLUM 활동">
           <Button href="#/about" variant="ghost" icon="arrow">
             활동 전체 보기
           </Button>
@@ -680,26 +682,9 @@ function Home() {
             </li>
           ))}
         </ol>
-        <div className="four-grid activity-preview">
-          {activityPreview.map(({ title, label, description, activityId }, i) => (
-            <a className="card detail-card" key={title} href={`#/about/${activityId}`}>
-              <span className="face-letter" aria-hidden="true">
-                {title[0]}
-              </span>
-              <span className="index-label">
-                0{i + 1} / {label}
-              </span>
-              <h3>{title}</h3>
-              <p>{description}</p>
-              <span className="preview-arrow">
-                <Icon name="diagonal" size={16} />
-              </span>
-            </a>
-          ))}
-        </div>
       </section>
       <section className="shell section home-history">
-        <SectionHead label="03 / SINCE 2002" title="PLUM의 역사">
+        <SectionHead label="02 / SINCE 2002" title="PLUM의 역사">
           <Button href="#/history" variant="ghost" icon="arrow">
             PLUM의 역사 보기
           </Button>

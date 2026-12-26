@@ -1,3 +1,12 @@
+import storyTitle from "../assets/games/last-commute-of-humanity/shot-1.webp";
+import storyBattle from "../assets/games/last-commute-of-humanity/shot-5.webp";
+
+// 홈에서 스크롤하면 한 장씩 바뀌는 게임 화면. 줄을 더하면 장면이 늘어납니다.
+export const storySlides = [
+  { src: storyTitle, alt: "인간의 마지막 출근 시작 화면", text: "재미있는 게임을 만들고 즐기고" },
+  { src: storyBattle, alt: "인간의 마지막 출근 전투 화면", text: "또 무엇을 할 수 있을까요?" },
+];
+
 export type MediaAsset = {
   kind: "video" | "gif" | "image";
   src: string;

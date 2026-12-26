@@ -3,9 +3,9 @@ import { useLayoutEffect } from "react";
 
 const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// 흐르는 게임 박스는 자체 애니메이션이 있고, 타임라인 카드는 항목(li)째로 등장합니다.
+// 타임라인 카드는 항목(li)째로 등장합니다.
 const revealTargets =
-  "main .card:not(.marquee-card, .timeline-copy), main .section-head, main .timeline li, main .milestones li, main .year-line";
+  "main .card:not(.timeline-copy), main .section-head, main .timeline li, main .milestones li, main .year-line, main .zig";
 
 export function useReveal(page: string) {
   useLayoutEffect(() => {

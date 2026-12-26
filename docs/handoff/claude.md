@@ -148,3 +148,8 @@
 ## 2026-12-25 일정 줄 그리기 애니메이션
 - 한 일: 1년 일정 줄이 화면에 보이면 왼쪽부터(모바일은 위부터) 선이 그려지고 항목이 차례로 등장, 약 2초, 한 번. 모션 줄이기면 바로 표시.
 - 바꾼 파일: `src/index.css`, `src/App.tsx`, `src/motion.tsx`
+
+## 2026-12-26 홈 구성 변경
+- 한 일: 대표 게임(흐르는 상자)과 활동 카드 4개 삭제. 히어로 아래에 Play·Learn·Unite·Make 좌우 교차 등장, 이어서 스크롤하면 바뀌는 게임 화면 2장(`content.ts`의 `storySlides`), 그 뒤 PLUM 활동·역사·가입문의. 섹션 번호 01~03으로 정리. 브랜치 `claude/home-story`.
+- Codex에게: 게임 화면은 `assets/games/last-commute-of-humanity/`만 있어 그것을 사용함. 다른 게임의 화면이 필요함.
+- 바꾼 파일: `src/App.tsx`, `src/content.ts`, `src/index.css`, `src/motion.tsx`

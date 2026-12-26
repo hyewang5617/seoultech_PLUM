@@ -714,16 +714,6 @@ main {
   line-height: 1.7;
   word-break: keep-all;
 }
-.face-letter {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 54px;
-  color: var(--accent-text);
-  background: var(--accent-surface);
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  font: 700 24px/1 var(--font-display);
-}
 
 .listing {
   padding-block: clamp(38px, 5vw, 68px) var(--section-space);
@@ -1196,27 +1186,6 @@ main {
 
 
 
-.feature-pause {
-  justify-self: end;
-  min-height: var(--tap);
-  color: var(--muted);
-  font-size: 12px;
-}
-.activity-preview .detail-card {
-  position: relative;
-  display: block;
-  padding-bottom: 36px;
-}
-.activity-preview .index-label {
-  display: block;
-  margin-top: 26px;
-}
-.preview-arrow {
-  position: absolute;
-  right: 15px;
-  bottom: 13px;
-  color: var(--accent-text);
-}
 .home-summary {
   padding-bottom: var(--section-space);
   display: flex;
@@ -1422,7 +1391,6 @@ main {
   .media-code {
     font-size: 9px;
   }
-  .activity-preview,
   .activity-body .four-grid {
     grid-template-columns: 1fr;
   }
@@ -1466,89 +1434,6 @@ main {
   }
 }
 
-/* Editorial layouts for activities and history. */
-.hero-art > .cube {
-  width: 76%;
-}
-@media (min-width: 761px) {
-  .hero-inner {
-    min-height: clamp(460px, 41vw, 565px);
-  }
-  .hero-art {
-    aspect-ratio: 1.27;
-  }
-}
-.marquee {
-  overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-.marquee-track {
-  display: flex;
-  width: max-content;
-  padding-block: 6px;
-  animation: marquee-slide 24s linear infinite;
-}
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track,
-.marquee-paused .marquee-track {
-  animation-play-state: paused;
-}
-.marquee-card {
-  position: relative;
-  flex: none;
-  width: 260px;
-  height: 172px;
-  margin-right: 20px;
-  overflow: hidden;
-}
-.marquee-card .media-frame {
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-}
-.marquee-card .media-code,
-.marquee-card .media-slot {
-  display: none;
-}
-.marquee-caption {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 36px 16px 14px;
-  background: linear-gradient(transparent, #000c);
-  color: #fff;
-}
-.marquee-caption h3 {
-  margin-top: 6px;
-  font-size: 17px;
-  font-weight: 800;
-  word-break: keep-all;
-}
-.marquee-caption .badge {
-  color: #fff;
-  background: #000a;
-}
-.marquee-controls {
-  display: flex;
-  justify-content: flex-end;
-}
-@keyframes marquee-slide {
-  to {
-    transform: translateX(-25%);
-  }
-}
-@media (max-width: 760px) {
-  .marquee-card {
-    width: 220px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .marquee {
-    overflow-x: auto;
-  }
-  .marquee-controls {
-    display: none;
-  }
-}
 #highlights {
   padding-top: clamp(36px, 5vw, 68px);
 }
@@ -2006,6 +1891,108 @@ main {
   .year-line.in li,
   .year-line.in li::after,
   .year-line.in li > * {
+    transition: none;
+  }
+}
+
+/* 홈: Play·Learn·Unite·Make가 좌우로 번갈아 들어옵니다. */
+.zigzag {
+  padding-top: 18vh;
+  overflow-x: clip;
+}
+.zig {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 32px;
+  min-height: 42vh;
+}
+.zig.reveal {
+  opacity: 1;
+  translate: none;
+}
+.zig-word {
+  color: var(--accent-text);
+  opacity: 0.16;
+  font: 800 clamp(64px, 14vw, 190px) / 1 var(--font-display);
+  letter-spacing: -0.04em;
+}
+.zig-text {
+  display: grid;
+  gap: 12px;
+  padding-left: clamp(16px, 3vw, 40px);
+  border-left: 4px solid var(--accent-text);
+  font-size: clamp(14px, 1.6vw, 20px);
+  line-height: 1.7;
+  word-break: keep-all;
+}
+.zig-text strong {
+  font-size: clamp(22px, 2.6vw, 34px);
+}
+.zig:nth-child(even) .zig-word {
+  order: 2;
+  justify-self: end;
+}
+.zig-word,
+.zig-text {
+  transition:
+    opacity 0.7s,
+    translate 0.7s;
+}
+.zig.reveal:not(.in) > * {
+  opacity: 0;
+}
+.zig.reveal:not(.in):nth-child(odd) .zig-word,
+.zig.reveal:not(.in):nth-child(even) .zig-text {
+  translate: -80px 0;
+}
+.zig.reveal:not(.in):nth-child(even) .zig-word,
+.zig.reveal:not(.in):nth-child(odd) .zig-text {
+  translate: 80px 0;
+}
+
+/* 홈: 스크롤하는 동안 화면에 머무는 게임 사진 */
+.story {
+  margin-top: var(--section-space);
+}
+.story-stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  height: 100vh;
+}
+.story figure {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  margin: 0;
+  padding: 72px 16px 16px;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.story figure.on {
+  opacity: 1;
+}
+.story img {
+  width: auto;
+  height: auto;
+  max-width: min(960px, 100%);
+  max-height: 64vh;
+  border-radius: 18px;
+}
+.story figcaption {
+  text-align: center;
+  font-size: clamp(22px, 3.4vw, 44px);
+  font-weight: 800;
+  word-break: keep-all;
+}
+@media (prefers-reduced-motion: reduce) {
+  .zig-word,
+  .zig-text,
+  .story figure {
     transition: none;
   }
 }
