@@ -515,25 +515,25 @@ const activityPreview = [
   {
     title: "Play",
     label: "즐기기",
-    description: "게임을 즐기고, 어떤 경험이 재미를 만드는지 함께 이야기합니다.",
+    description: "게임을 즐기고,\n어떤 경험이 재미를 만드는지 함께 이야기합니다.",
     activityId: "share",
   },
   {
     title: "Learn",
     label: "배우기",
-    description: "프로그래밍과 게임 엔진을 함께 공부하고, 선배들의 제작 경험에서 배웁니다.",
+    description: "프로그래밍과 게임 엔진을 함께 공부하고,\n선배들의 제작 경험을 통해 함께 배웁니다.",
     activityId: "learn",
   },
   {
     title: "Unite",
     label: "함께하기",
-    description: "모임과 교류를 통해 서로를 알아가고, 함께 게임을 만들 동료를 만납니다.",
+    description: "모임과 교류를 통해 서로를 알아가고,\n함께 게임을 만들 동료를 만납니다.",
     activityId: "connect",
   },
   {
     title: "Make",
     label: "만들기",
-    description: "팀 프로젝트와 PLUMJAM에서 아이디어를 실제 게임으로 만듭니다.",
+    description: "팀 프로젝트와 PLUMJAM에서\n아이디어를 실제 게임으로 만듭니다.",
     activityId: "make",
   },
 ] as const;

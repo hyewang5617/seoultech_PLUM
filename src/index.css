@@ -1929,6 +1929,9 @@ main {
   line-height: 1.7;
   word-break: keep-all;
 }
+.zig-text span {
+  white-space: pre-line;
+}
 .zig-text strong {
   font-size: clamp(17px, 1.95vw, 25.5px);
 }
@@ -1981,20 +1984,21 @@ main {
 .story img {
   place-self: center;
   /* 마스크로 가장자리가 지워져 보이는 폭은 화면의 약 절반입니다. */
-  width: 60%;
+  /* 6:5로 잘라 스크린샷 좌우의 검은 여백을 없앱니다. */
+  width: 54%;
   height: auto;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 6 / 5;
   object-fit: cover;
   /* 위아래는 강하게, 좌우는 가장자리만 부드럽게 지웁니다. */
   mask-image:
-    linear-gradient(to right, transparent 9%, #000 32%, #000 68%, transparent 91%),
+    linear-gradient(to right, transparent 1%, #000 12%, #000 88%, transparent 99%),
     linear-gradient(to bottom, transparent 6%, #000 40%, #000 60%, transparent 94%);
   mask-composite: intersect;
   opacity: 0;
   transition: opacity 0.8s;
 }
 .story img.on {
-  opacity: 0.6;
+  opacity: 0.85;
 }
 .story p {
   z-index: 2;
