@@ -1925,12 +1925,12 @@ main {
   gap: 12px;
   padding-left: clamp(16px, 3vw, 40px);
   border-left: 4px solid var(--accent-text);
-  font-size: clamp(17.5px, 2vw, 25px);
+  font-size: clamp(12px, 1.2vw, 15px);
   line-height: 1.7;
   word-break: keep-all;
 }
 .zig-text strong {
-  font-size: clamp(27.5px, 3.25vw, 42.5px);
+  font-size: clamp(17px, 1.95vw, 25.5px);
 }
 .zig:nth-child(even) .zig-word {
   order: 2;
